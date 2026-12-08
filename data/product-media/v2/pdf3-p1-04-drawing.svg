@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">509-VH · Nhôm đen — mặt cắt thanh nhôm đen</title>
+  <desc id="desc">Biên dạng vẽ theo ô pdf3-p1-04, trang 1 catalogue thanh nhôm. Cao 6.5, rộng lòng 12.4, rộng đáy 16.5.</desc>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">509-VH · Nhôm đen</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm đen</text>
+
+  <path d="M105 102H123L139 109H144V150H152V177H368V150H376V109H381L397 102H415V168H403C396 168 392 175 396 180L403 185H415V208H105V185H117L124 180C128 175 124 168 117 168H105Z" fill="#b4a99a" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M134 106Q260 84 386 106L380 114H376V156H365V114Q260 98 155 114V156H144V114H140Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M66 102H100M66 208H100M78 102V208M74 106L82 98M74 212L82 204"/>
+    <path d="M156 163V174M364 163V174M156 168H364M153 172L160 164M360 172L367 164"/>
+    <path d="M105 212V229M415 212V229M105 222H415M101 226L109 218M411 226L419 218"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="68" y="159" text-anchor="end">6.5</text>
+    <text x="260" y="159" text-anchor="middle">12.4</text>
+    <text x="260" y="240" text-anchor="middle">16.5</text>
+  </g>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+</svg>

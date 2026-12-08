@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">3010C-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Bản vẽ kỹ thuật</desc>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">3010C-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M100 116H149.9V145H153.9V149H149.9V167.5H152.9V172.5H149.9V188L149.9 188H370.1L370.1 188V172.5H367.1V167.5H370.1V149H366.1V145H370.1V116H420V120H377.1V194H142.9V120H100V116Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M149.9 116H370.1V143h-5v-3h1v-20H153.9v20h1v3h-5Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M100 113V95M420 113V95M100 100H420M96 104l8 -8M416 104l8 -8"/>
+    <path d="M142.9 198V229M377.1 198V229M142.9 222H377.1M138.9 226l8 -8M373.1 226l8 -8"/>
+    <path d="M96 116H68M138.9 194H68M78 116V194M74 120l8 -8M74 198l8 -8"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="260" y="94" text-anchor="middle">41</text>
+    <text x="260" y="241" text-anchor="middle">30</text>
+    <text x="69" y="162" text-anchor="end">10</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>

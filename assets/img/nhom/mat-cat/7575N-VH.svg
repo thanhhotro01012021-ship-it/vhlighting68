@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">7575N-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Bản vẽ kỹ thuật</desc>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">7575N-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M204.5 83H209.5V95h4v4h-4V108L223 122H297L310.5 108V99h-4v-4h4V83H315.5V189H314V194H309V189H296V194H290V189H276V194H270V189H250V194H244V189H230V194H224V189H211V194H206V189H204.5Z M209.5 116V143h5v-6h-5V184H310.5V143h-5v-6h5V116L297 127H223Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M209.5 83H310.5V94h-5v-7H214.5v7h-5Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M204.5 198V229M315.5 198V229M204.5 222H315.5M200.5 226l8 -8M311.5 226l8 -8"/>
+    <path d="M200.5 83H172.5M200.5 194H172.5M182.5 83V194M178.5 87l8 -8M178.5 198l8 -8"/>
+    <path d="M223 122V110M297 122V110M223 115H297M219 119l8 -8M293 119l8 -8"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="260" y="241" text-anchor="middle">75</text>
+    <text x="173.5" y="145.5" text-anchor="end">75</text>
+    <text x="260" y="109" text-anchor="middle">50</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>

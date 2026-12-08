@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">5035N-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Bản vẽ kỹ thuật</desc>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">5035N-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M187.1 99H191.6V132.7H198.6V140.7H195.6V136.7H191.6V164.3H195.6V160.3H198.6V165.3L202.6 169.3V175.3H198.6V179.3H191.6V188H328.4V179.3H321.4V175.3H317.4V169.3L321.4 165.3V160.3H324.4V164.3H328.4V136.7H324.4V140.7H321.4V132.7H328.4V99H332.9V103V201H328.4V194H317.9V198H322.9V201H303.9V197H308.9V194H286V198H292V201H274V198H280V194H240V198H246V201H228V198H234V194H211.1V197H216.1V201H197.1V198H202.1V194H191.6V201H187.1V103V99Z" fill-rule="evenodd" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M190.6 99V103.5L192.6 106V122.6H190.6V127.6H196.6V122.6L198.6 119.6V103.5H321.4V119.6L323.4 122.6V127.6H329.4V122.6H327.4V106L329.4 103.5V99Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M154.1 99H183.1M154.1 201H183.1M163.1 99V201M159.1 103l8 -8M159.1 205l8 -8"/>
+    <path d="M187.1 205V229M332.9 205V229M187.1 222H332.9M183.1 226l8 -8M328.9 226l8 -8"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="154.1" y="157" text-anchor="end">35</text>
+    <text x="260" y="241" text-anchor="middle">50</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>

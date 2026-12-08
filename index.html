@@ -1,590 +1,580 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="facebook-domain-verification" content="v4wrtlfpyccsz5fkf8g864afwl8d72" />
-
-  <title>VH Lighting - Đèn LED, Ray Nam Châm, Quạt Trần, Led Nội Thất Giá Tốt</title>
-  <meta name="description" content="VH Lighting chuyên cung cấp đèn ray nam châm 48V, đèn âm trần, led thanh nhôm, nguồn LED 12V/24V, đèn trang trí, quạt trần, đèn cột nhà và đèn pha hắt giá tốt." />
-
-  <!-- ẢNH ĐẠI DIỆN KHI GỬI LINK WEBSITE -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vulighting.com/" />
-  <meta property="og:title" content="VH Lighting - Đèn LED, Ray Nam Châm, Quạt Trần, Led Nội Thất Giá Tốt" />
-  <meta property="og:description" content="VH Lighting chuyên cung cấp đèn ray nam châm 48V, đèn âm trần, led thanh nhôm, nguồn LED 12V/24V, đèn trang trí, quạt trần, đèn cột nhà và đèn pha hắt giá tốt." />
-  <meta property="og:image" content="https://vulighting.com/img/anhdaidien.jpg" />
-  <meta property="og:image:secure_url" content="https://vulighting.com/img/anhdaidien.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:type" content="image/jpeg" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="VH Lighting - Đèn LED, Ray Nam Châm, Quạt Trần, Led Nội Thất Giá Tốt" />
-  <meta name="twitter:description" content="VH Lighting chuyên cung cấp đèn ray nam châm 48V, đèn âm trần, led thanh nhôm, nguồn LED 12V/24V, đèn trang trí, quạt trần, đèn cột nhà và đèn pha hắt giá tốt." />
-  <meta name="twitter:image" content="https://vulighting.com/img/anhdaidien.jpg" />
-
-  <link rel="stylesheet" href="style.css" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" as="image" type="image/webp" media="(max-width: 760px)" imagesrcset="assets/v2/hero/six-slides/01-track-mobile-480.webp?v=20261208-banner1 480w, assets/v2/hero/six-slides/01-track-mobile.webp?v=20261208-banner1 768w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(width > 760px)" imagesrcset="assets/v2/hero/six-slides/01-track-desktop-960.webp?v=20261208-banner1 960w, assets/v2/hero/six-slides/01-track-desktop.webp?v=20261208-banner1 1672w" imagesizes="(min-width: 1440px) 949px, calc((100vw - clamp(40px, 6vw, 88px)) * .702)" fetchpriority="high">
+  <meta name="robots" content="index, follow">
+  <meta name="facebook-domain-verification" content="v4wrtlfpyccsz5fkf8g864afwl8d72">
+  <title>VH LIGHTING – Chiếu sáng kiến trúc và nội thất</title>
+  <meta name="description" content="Khám phá đèn và giải pháp chiếu sáng cho nhà ở, showroom và sân vườn. Nhận tư vấn, catalogue và báo giá qua Zalo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thanhhotro01012021-ship-it.github.io/vhlighting68/">
+  <meta property="og:title" content="VH LIGHTING – Chiếu sáng kiến trúc và nội thất">
+  <meta property="og:description" content="Chọn đèn theo không gian. Nhận tư vấn, catalogue và báo giá qua Zalo.">
+  <meta property="og:image" content="https://thanhhotro01012021-ship-it.github.io/vhlighting68/img/anhdaidien.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/anhdaidien.jpg" type="image/jpeg">
   <style>
-    .btn-facebook {
-      background: #1877f2;
-      color: #fff;
-      box-shadow: 0 12px 24px rgba(24, 119, 242, 0.25);
+    /* Homepage layout available before the deferred stylesheets. */
+    :root {
+      --ink: #21211e;
+      --night: #1a1b18;
+      --cream: #f8f5ed;
+      --stone: #ebe5d8;
+      --gold: #dfbd87;
+      --gold-hover: #efcfa0;
+      --bronze: #71502c;
+      --muted: #5b574e;
+      --muted-light: #ddd3c4;
+      --line: #cbc2b3;
+      --line-dark: #575248;
+      --paper: #fffdf7;
+      --serif: Lora, "Times New Roman", serif;
+      --sans: "Nunito Sans", Arial, sans-serif;
+      --wrap: 1300px;
+      --gutter: clamp(20px, 5vw, 68px);
+      --section: clamp(52px, 7vw, 108px);
+      --gap: clamp(14px, 2.2vw, 30px);
+      --header: 72px;
+      --touch: 44px;
+      --ease: cubic-bezier(.22, .65, .28, 1);
     }
 
-    .btn-facebook:hover {
-      background: #0f66d0;
-      transform: translateY(-2px);
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 20px); }
+
+    body { margin: 0; font: 1rem/1.58 var(--sans); color: var(--ink); background: var(--cream); }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, summary { cursor: pointer; }
+    img { display: block; width: 100%; }
+    p { margin: 0 0 1rem; color: var(--muted); }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.12; }
+    h1 { font-size: clamp(2.65rem, 5.8vw, 5.2rem); letter-spacing: -.045em; text-wrap: balance; }
+    h2 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.045em; text-wrap: balance; margin-bottom: 1.15rem; }
+    h3 { font-size: clamp(1.25rem, 2vw, 1.62rem); letter-spacing: -.024em; }
+
+    :focus-visible { outline: 2px solid var(--bronze); outline-offset: 4px; }
+    .dark :focus-visible, .site-header :focus-visible { outline-color: var(--gold); }
+    :target { scroll-margin-bottom: 1rem; }
+
+    .wrap { width: min(100%, var(--wrap)); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: var(--section); }
+    .dark { color: var(--cream); background: var(--night); }
+    .dark p, .dark small { color: var(--muted-light); }
+    .stone { background: var(--stone); }
+
+    .eyebrow { display: flex; align-items: center; gap: .65rem; margin: 0 0 1rem; color: var(--bronze); font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+
+    .eyebrow::before { content: ""; width: 1.6rem; height: 1px; background: currentColor; }
+    .dark .eyebrow, .site-header .eyebrow { color: var(--gold); }
+
+    .button, .link { display: inline-flex; min-height: var(--touch); align-items: center; justify-content: center; gap: .7em; font-weight: 600; }
+
+    .button { padding: .68rem 1.12rem; border: 1px solid transparent; background: var(--ink); color: var(--cream); transition: background .22s var(--ease), color .22s var(--ease), transform .16s var(--ease); }
+
+    .button:hover { background: var(--bronze); }
+    .button:active { transform: translateY(2px); }
+    .button-brass { background: var(--gold); color: var(--night); }
+    .button-brass:hover { background: var(--gold-hover); }
+    .button-outline { background: transparent; color: inherit; border-color: currentColor; }
+    .button-outline:hover { background: var(--cream); color: var(--night); }
+
+    .skip-link { position: fixed; inset: 8px auto auto 8px; z-index: 12; background: var(--cream); padding: .8rem; transform: translateY(-160%); }
+
+    .skip-link:focus { transform: none; }
+
+    .site-header { position: sticky; inset-block-start: 0; z-index: 5; background: var(--night); color: var(--cream); border-bottom: 1px solid var(--line-dark); transition: box-shadow .25s var(--ease); }
+
+    .site-header.scrolled { box-shadow: 0 10px 20px #13141035; }
+    .header-inner { min-height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+
+    .wordmark { display: inline-flex; align-items: center; gap: .48em; min-height: var(--touch); width: fit-content; font-size: .88rem; font-weight: 600; letter-spacing: .21em; white-space: nowrap; }
+
+    .wordmark span { font: 1.36rem/1 var(--serif); letter-spacing: -.06em; color: var(--gold); }
+
+    .site-nav { display: flex; align-items: center; gap: clamp(12px, 1.7vw, 28px); }
+    .site-nav a, .mega summary { min-height: var(--touch); display: flex; align-items: center; font-size: .94rem; }
+    .site-nav a:hover, .mega summary:hover, .mega[open] summary { color: var(--gold); }
+    .mega summary { list-style: none; gap: .55em; }
+    .mega summary::-webkit-details-marker { display: none; }
+    .mega summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
+    .mega[open] summary::after { transform: translateY(1px) rotate(225deg); }
+
+    .menu-toggle { display: none; }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    .header-contact { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--gold); font-weight: 700; }
+    .header-contact:hover { text-decoration: underline; }
+
+    /* hero */
+    .hero { background: #151411; }
+    .hero-inner { width: min(100%, 1440px); margin-inline: auto; padding: 24px clamp(20px, 3vw, 44px); display: grid; grid-template-columns: minmax(290px, 1fr) minmax(0, 2.35fr); }
+    .hero-figure { min-width: 0; margin: 0; grid-column: 2; grid-row: 1; background: #211d17; }
+    .heroimage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #100f0d; }
+    .heroimage picture { position: absolute; inset: 0; display: block; }
+    .heroimage img { height: 100%; object-fit: contain; }
+    #hero-caption { min-block-size: calc(2lh + 16px); padding: 8px 14px; color: var(--muted-light); font-size: .875rem; overflow-wrap: anywhere; }
+    .hero-copy { grid-column: 1; grid-row: 1; min-width: 0; padding: clamp(22px, 3.2vw, 48px) clamp(20px, 2.7vw, 40px); align-content: center; background: linear-gradient(145deg, #2b241b, #1b1813 80%); }
+    .hero-copy .eyebrow { min-block-size: 2lh; margin-bottom: .8rem; }
+    .hero-copy h1 { min-block-size: 2lh; margin-bottom: .85rem; font-size: clamp(1.65rem, 3.1vw, 2.7rem); line-height: 1.17; letter-spacing: -.028em; overflow-wrap: anywhere; }
+    #hero-description { max-width: 40ch; min-block-size: 4lh; margin-bottom: .85rem; }
+    #hero-sample { margin-bottom: .9rem; color: var(--gold); font-size: .875rem; }
+    #hero-cta { padding-inline: clamp(10px, 1.35vw, 20px); font-size: .9375rem; }
+    .hero .slides { display: flex; align-items: center; gap: 8px; margin-top: 1.25rem; }
+    .hero .slides[inert] { visibility: hidden; }
+    #hero-counter { min-width: 5ch; text-align: center; color: var(--muted-light); font-variant-numeric: tabular-nums; }
+    .hero .slides button { min-width: var(--touch); min-height: var(--touch); color: inherit; background: transparent; border: 1px solid #847054; font-size: 1.1rem; }
+    .hero .slides button:hover { background: var(--gold); color: var(--ink); }
+    .hero-swipe-hint { display: none; }
+    .hero-details { grid-column: 1 / -1; display: flex; justify-content: center; gap: 10px; margin-top: 10px; min-width: 0; }
+    .hero-detail { display: flex; flex: 0 0 calc((100% - 40px) / 5); flex-direction: column; min-width: 0; max-width: 340px; padding: 0; color: var(--cream); text-align: left; background: #28221a; border: 1px solid #847054; transition: border-color .18s ease, background-color .18s ease; }
+    .hero-detail img { width: 100%; aspect-ratio: 8 / 5; object-fit: contain; background: #100f0d; }
+    .hero-product-preview { display: block; width: 100%; background: radial-gradient(ellipse at 50% 42%, #594838 0%, #30251d 55%, #18130f 100%); }
+    .hero-product-preview img { padding: 6px; background: none; }
+    .hero-detail span { flex: 1; width: 100%; min-block-size: calc(3lh + 20px); padding: 8px 10px; font-size: .9rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .hero-detail small { display: block; margin-top: 4px; font-size: .8rem; color: var(--gold); }
+    .hero-detail[aria-pressed="true"] { border-color: var(--gold); background: #3a2e20; }
+    @media (hover: hover) { .hero-detail:hover { border-color: var(--gold); } }
+    .hero-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (760px < width < 1100px) {
+      #hero-sample { min-block-size: 2lh; }
+      .hero-detail span { min-block-size: calc(4lh + 20px); }
     }
 
-    .facebook-float {
-      background: #1877f2;
+    @media (max-width: 1040px) {
+      .header-inner { flex-wrap: wrap; }
+      .site-nav { flex-basis: 100%; flex-wrap: wrap; gap: 0 20px; order: 3; }
+      .nav-enhanced .header-inner { flex-wrap: nowrap; }
+      .nav-enhanced .site-nav { display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--header)); overflow-y: auto; padding: 8px var(--gutter) 20px; background: var(--night); border-block-start: 1px solid var(--line-dark); }
+      .nav-enhanced .site-nav.is-open { display: block; animation: enter .22s var(--ease) both; }
+      .menu-toggle { order: 2; display: flex; gap: .55em; align-items: center; min-height: var(--touch); padding: .45rem .7rem; color: inherit; background: transparent; border: 1px solid var(--line-dark); }
+      .menu-toggle[aria-expanded="true"] span { transform: rotate(45deg); }
+      .header-actions { margin-inline-start: auto; }
+      .header-contact { display: none; }
     }
 
     @media (max-width: 760px) {
-      .floating {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .floating a {
-        font-size: 14px;
-        padding: 13px 6px;
-      }
+      :root { --header: 60px; }
+      .hero-inner { grid-template-columns: minmax(0, 1fr); padding: 0 0 18px; }
+      .hero-figure, .hero-copy { grid-column: 1; grid-row: auto; }
+      .hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; padding: 12px 16px; }
+      .hero-copy > :not(#hero-cta, .slides) { grid-column: 1 / -1; }
+      .hero-copy .eyebrow { min-block-size: 1lh; margin-bottom: 6px; letter-spacing: .08em; }
+      .hero-copy h1 { margin-bottom: 6px; font-size: clamp(1.65rem, 7vw, 2.5rem); }
+      #hero-description { min-block-size: 3lh; max-width: none; margin-bottom: 6px; line-height: 1.45; }
+      #hero-sample { margin-bottom: 8px; }
+      #hero-cta { padding: 6px 10px; font-size: .875rem; line-height: 1.25; justify-self: start; }
+      .hero .slides { gap: 4px; margin-top: 0; }
+      #hero-counter { min-width: 4ch; font-size: .875rem; }
+      .heroimage { aspect-ratio: 3 / 2; }
+      #hero-caption { min-block-size: calc(2lh + 10px); padding: 5px 16px; line-height: 1.35; }
+      .hero-swipe-hint { display: block; margin: 4px 16px 0; color: var(--muted-light); font-size: .8rem; }
+      .hero-details { justify-content: flex-start; gap: 8px; margin-top: 2px; padding: 5px 16px 8px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: #847054 #211d17; }
+      .hero-detail { flex: 0 0 clamp(132px, 39vw, 170px); }
+      .hero-detail img { aspect-ratio: 2 / 1; }
+      .hero-detail span { min-block-size: calc(4lh + 16px); padding: 6px 8px; }
     }
 
-    @media (max-width: 380px) {
-      .floating a {
-        font-size: 13px;
-      }
+    @media (max-width: 540px) {
+      .header-inner { gap: 12px; }
+      .header-actions { display: none; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      #hero-rotation { display: none; }
+    }
+
+    @media (max-width: 375px) {
+      #hero-description { min-block-size: 4lh; }
+      #hero-cta { gap: .35em; padding-inline: 6px; font-size: .8125rem; }
+    }
+    @media (max-width: 340px) {
+      #hero-cta { min-block-size: 48px; }
+    }
+
+    .home-search { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 16px; padding-block: 20px; }
+    .home-search label { font-weight: 600; }
+    .home-search input { width: 100%; min-width: 0; min-height: var(--touch); padding: .45rem .65rem; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); }
+    @media (max-width: 760px) {
+      .home-search { grid-template-columns: minmax(0, 1fr) auto; }
+      .home-search label { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 760px) {
+      body:has(.site-contact) { padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
+      html:has(.site-contact) { scroll-padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+      .site-contact { position: fixed; z-index: 8; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: env(safe-area-inset-bottom); background: #1a1b18; color: #f8f5ed; border-block-start: 1px solid #575248; text-align: center; }
+      #trang-chu:has(.site-nav.is-open) .site-contact { display: none; }
+      .site-contact a { display: grid; place-items: center; min-height: 54px; color: inherit; font-size: .875rem; font-weight: 600; text-decoration: none; }
+      .site-contact a + a { border-inline-start: 1px solid #575248; }
+      .site-contact a:first-child { color: #dfbd87; }
+      .site-contact a:focus-visible { outline: 2px solid #dfbd87; outline-offset: -4px; }
+    }
+
+    @media (max-width: 1040px) and (scripting: enabled) {
+      .site-header:not(.nav-enhanced) .header-inner:has(> #site-nav) { flex-wrap: nowrap; }
+      .site-header:not(.nav-enhanced) #site-nav { display: none; }
+      .site-header:not(.nav-enhanced) .menu-toggle[hidden] { display: flex !important; visibility: hidden; }
+    }
+
+    .section, .priority { content-visibility: auto; contain-intrinsic-block-size: auto 650px; }
   </style>
-
-</head>
-
-<body>
-  <!-- LINK FACEBOOK CẦN THAY:
-       Hiện đang để: https://www.facebook.com/100004114682731
-       Bạn thay toàn bộ link này bằng link Facebook cá nhân/page thật của bạn.
-       Ví dụ: https://www.facebook.com/100004114682731
-  -->
-  <!-- HEADER -->
-  <header class="header">
-    <div class="container nav">
-      <a href="#" class="logo">
-        <span>VH</span> Lighting
+  <noscript>
+    <link rel="stylesheet" href="style.css?v=20261208-menu2">
+    <link rel="stylesheet" href="css/site-contact.css?v=20261208">
+  </noscript>
+<link rel="stylesheet" href="css/vh-intro.css?v=20261208-home"></head>
+<body id="trang-chu">
+  <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header shared-chrome">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html" aria-label="VH LIGHTING – Trang chủ" aria-current="page">
+        <span>VH</span> LIGHTING
       </a>
-
-      <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Mở menu">
-        ☰ Menu
-      </button>
-
-      <nav class="menu" id="mobileMenu">
-        <a href="#san-pham">Sản phẩm</a>
-        <a href="#combo">Combo ray nam châm</a>
-        <a href="#quy-trinh">Quy trình</a>
-        <a href="#bao-gia">Báo giá</a>
-        <a href="https://www.facebook.com/100004114682731" target="_blank" rel="noopener" class="facebook-nav">Facebook</a>
-        <a href="#lien-he">Liên hệ</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+        <details class="mega">
+          <summary>Sản phẩm</summary>
+          <div class="megapanel">
+            <div class="wrap mega-grid">
+              <a class="mega-category" href="san-pham/?category=led-12v,led-24v"><span class="category-photo"><img src="assets/v2/catalogue/day-led.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low"></span><span>Dây LED 12V/24V</span></a>
+              <a class="mega-category" href="san-pham/?category=nguon-led"><span class="category-photo"><img src="assets/v2/catalogue/nguon-led.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low"></span><span>Nguồn LED 12V/24V</span></a>
+              <a class="mega-category" href="san-pham/?category=ray-nam-cham"><span class="category-photo"><img src="assets/categories/menu/card-ray-nam-cham.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQBACdASoYABgAPulqqlCpJaOiqAqpIB0JZwDImBEc6VoyrR3+7Wm7ZBsHgwTAAAD+8d8fuAUwvTga2N0vrjtA/w9sFlS8gfIEQeDmnZBNB8FhUTxTFPkVZAp6mb5Ri+bPsIrXWNdeEfwguSgwuxfX1oHdqx3PLYBf+lqWdkvrNiAAAAA=)"></span><span>Hệ ray nam châm</span></a>
+              <a class="mega-category" href="san-pham/index.html?category=nhom"><span class="category-photo"><img src="data/product-media/pdf3-p1-01-photo.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low"></span><span>Hệ nhôm định hình</span></a>
+              <a class="mega-category" href="catalogue/?group=am-tran#am-tran"><span class="category-photo"><img src="assets/categories/menu/card-den-am-tran.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBACdASoYABgAPtlQpE0oJCOot/qoARAbCWcAzf2L4NvIfg3jZMrcfLJ/wkPXpgD+83AX3Kfg36SXLppT/qIWgD+qEYeLq1/fj2k1hJghWRqwJOo1mfsxvj+i7KPbDUmqJxc3qlZFzabT2UUY9jVYQID+WO32adP8CeEJhBhy+x7u1NZZfCAAAAA=)"></span><span>Đèn âm trần Spotlight</span></a>
+              <a class="mega-category" href="san-pham/?category=den-trang-tri"><span class="category-photo"><img src="assets/categories/menu/card-den-trang-tri.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwBACdASoYABgAPulsrlGpJaQiqAgBIB0JYgDE2BDaSI8aMP9V/15vcqa3lhrT2gAA/uCKfCLCdEuSrcFPDhruq4SLtdHhoOtPG9u8MJpJw5z044xYbrQOwOY2Gju/XpaceYvpp/jPRDGAL87dJ2wDIaqO+nLtYL+kYG+oMVgAg7vnP6Ms6a0ApLqwTGLR7+Wn7K47Euss+hFRUV9Am/AAAAA=)"></span><span>Đèn trang trí</span></a>
+              <a class="mega-category" href="san-pham/?category=den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat"><span class="category-photo"><img src="assets/categories/menu/card-den-san-vuon.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBACdASoYABgAPulusFGpJiSiqAgBIB0JZQDIXBEc86jAdz/jtoWTUTESZdHYAAD+8cS4Wk8abSNseJWGoRgJOaBLa+od6dYbvkV91Z23/xUwl43vv02WTRWXdpRmCV70zZPgt8zCJeat18/HaA8TkpmLTLIm9K+Rvb3l1EqlfJEgcLqfXdAA)"></span><span>Đèn sân vườn và ngoại thất</span></a>
+              <a class="mega-category" href="catalogue/?group=quat-tran#quat-tran"><span class="category-photo"><img src="assets/categories/menu/card-quat-tran.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASoYABgAPulmr0+pJaSiKAqpIB0JZwDHMBEc2nWLe+AhJPEh3kiUk6AA/u/HGtmNF2fMZtswFmNSUl+0VXcO99pvfHobe3xLQxFFMuREU+KbpiVvKhep2udmCJYkcx8vskPd7DtQvxfOg2HtC2wuK+i8J3JudgL4j68Ew5oAAAA=)"></span><span>Quạt trần trang trí</span></a>
+              <a class="mega-category" href="san-pham/phu-kien-led.html"><span class="category-photo"><img src="assets/categories/menu/card-phu-kien.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABgAPulsrVGpJaQiqAgBIB0JZwDM0YukcLRJ5ZLsE7B8FGcwAP7xxOgBsetjMdvbyPuJYQR9ORw6vKdRHEj7IsgADoPa1krSfmR7lXq/O5xDMxHj0GfDsRUFAXQa1blDGwZhK3/IKYlHLEzoM9DW/k2YegAA)"></span><span>Phụ kiện LED</span></a>
+              <a class="mega-all" href="san-pham/">Danh mục đầy đủ ↗</a>
+            </div>
+          </div>
+        </details>
+        <a href="giai-phap/">Giải pháp</a>
+        <a href="index.html#cong-trinh">Ứng dụng</a>
+        <a href="kien-thuc/index.html">Kiến thức</a>
+        <a href="gioi-thieu/">Giới thiệu</a>
+        <a href="dai-ly/">Đại lý</a>
       </nav>
-
-      <a class="header-call" href="tel:0877933362">Gọi ngay</a>
+      <div class="header-actions">
+        <a class="header-contact" href="tel:0877933362">Gọi</a>
+        <a class="header-contact" href="https://zalo.me/0877933362">Zalo</a>
+        <a class="button button-outline header-cta" href="catalogue/">Catalogue <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-light hero-light-1"></div>
-    <div class="hero-light hero-light-2"></div>
-
-    <div class="container hero-grid">
-      <div class="hero-content reveal">
-        <span class="badge">Giá tốt cho thợ - đại lý - công trình</span>
-
-        <h1>Đèn Ray Nam Châm 48V, Led Nội Thất & Quạt Trần Giá Tốt</h1>
-
-        <p>
-          VH Lighting cung cấp đèn ray nam châm, đèn âm trần, panel,
-          led thanh nhôm, nguồn LED 12V/24V, đèn trang trí và quạt trần.
-          Tư vấn đúng nhu cầu, báo giá nhanh, giao hàng toàn quốc.
-        </p>
-
-        <div class="cta-row">
-          <a href="tel:0877933362" class="btn btn-primary">Gọi báo giá ngay</a>
-          <a href="https://zalo.me/0877933362" class="btn btn-secondary">Chat Zalo nhận giá</a>
-          <a href="https://www.facebook.com/messages/t/100004114682731" target="_blank" rel="noopener" class="btn btn-facebook">Chat Facebook</a>
+  <main id="noi-dung" tabindex="-1">
+    <section class="hero dark" data-slide="ray-nam-cham" aria-label="Ứng dụng chiếu sáng" aria-roledescription="băng chuyền">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-scene">Phòng khách với ray âm trần</p>
+          <h1 id="hero-title">Phòng khách thêm ấm</h1>
+          <p id="hero-description">Bức tranh quen nổi bật trong ánh sáng dịu. Cả nhà có một góc để ngồi lại sau bữa tối.</p>
+          <p id="hero-sample">Hệ ray nam châm</p>
+          <a id="hero-cta" class="button button-brass" href="/vhlighting68/san-pham/?category=ray-nam-cham">Xem mẫu trong nhà <span aria-hidden="true">↗</span></a>
+          <div class="slides" role="group" aria-label="Điều khiển banner" inert>
+            <button type="button" id="hero-rotation" aria-label="Tạm dừng tự chạy">Ⅱ</button>
+            <button type="button" data-direction="-1" aria-label="Cảnh trước">←</button>
+            <span id="hero-counter" aria-hidden="true">1 / 6</span>
+            <button type="button" data-direction="1" aria-label="Cảnh tiếp theo">→</button>
+          </div>
         </div>
+        <figure class="hero-figure">
+          <div class="heroimage" id="hero-image">
+            <picture>
+              <source media="(max-width: 760px)" sizes="100vw" srcset="assets/v2/hero/six-slides/01-track-mobile-480.webp?v=20261208-banner1 480w, assets/v2/hero/six-slides/01-track-mobile.webp?v=20261208-banner1 768w">
+              <img src="assets/v2/hero/six-slides/01-track-desktop.webp?v=20261208-banner1" srcset="assets/v2/hero/six-slides/01-track-desktop-960.webp?v=20261208-banner1 960w, assets/v2/hero/six-slides/01-track-desktop.webp?v=20261208-banner1 1672w" sizes="(min-width: 1440px) 949px, calc((100vw - clamp(40px, 6vw, 88px)) * .702)" width="1672" height="941" alt="Thanh ray âm trần phòng khách có tán quang chiếu vách, tiêu điểm soi bàn, tiêu điểm gập và rọi tròn cùng chiếu bức tranh trên tường đá." fetchpriority="high">
+            </picture>
+          </div>
+          <figcaption id="hero-caption">Bốn đầu đèn trên cùng một thanh ray âm trần.</figcaption>
+        </figure>
+        <p class="hero-swipe-hint">Vuốt để xem thêm ↔</p>
+        <div class="hero-details" role="group" aria-label="Ảnh chi tiết trong cảnh" inert>
+          <button class="hero-detail" type="button" data-detail="0" aria-controls="hero-image" aria-pressed="true">
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-track-body-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <span>Thanh ray nam châm</span>
+          </button>
+          <button class="hero-detail" type="button" data-detail="1" aria-controls="hero-image" aria-pressed="false">
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-diffuser-owner-card.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <span>Tán quang</span>
+          </button>
+          <button class="hero-detail" type="button" data-detail="2" aria-controls="hero-image" aria-pressed="false">
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-focus-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <span>Tiêu điểm</span>
+          </button>
+          <button class="hero-detail" type="button" data-detail="3" aria-controls="hero-image" aria-pressed="false">
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-fold-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <span>Tiêu điểm gập</span>
+          </button>
+          <button class="hero-detail" type="button" data-detail="4" aria-controls="hero-image" aria-pressed="false">
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-spot-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <span>Rọi tròn</span>
+          </button>
+        </div>
+        <p class="hero-status" role="status"></p>
+      </div>
+    </section>
 
-        <div class="hero-trust">
+    <form class="wrap home-search" action="san-pham/" method="get" role="search">
+      <label for="home-product-query">Tìm sản phẩm theo tên hoặc mã</label>
+      <input id="home-product-query" type="search" name="q" placeholder="Ví dụ: 509-VH" required pattern=".*\S.*">
+      <button class="button button-dark" type="submit">Tìm sản phẩm</button>
+    </form>
+
+<section class="section wrap vh-intro" aria-labelledby="vh-intro-title"><p class="eyebrow">Về VH LIGHTING</p><h2 id="vh-intro-title">Sản phẩm chiếu sáng cho không gian của bạn</h2><p>VH LIGHTING cung cấp dây LED, nhôm định hình, đèn ngoại thất và hệ ray nam châm cùng phụ kiện cho từng nhu cầu chiếu sáng.</p><div class="vh-intro-grid"><article><img src="assets/categories/card-led-thanh-nhom.jpg?v=20261208" alt="Hệ nhôm định hình cho dây LED" loading="lazy"><h3>LED thanh nhôm</h3><p>Kết hợp dây LED và nhôm định hình cho ánh sáng tuyến tính ở tủ, trần và nội thất.</p><a href="san-pham/?category=nhom">Xem hệ nhôm ↗</a> · <a href="san-pham/?category=led-12v,led-24v">Xem dây LED ↗</a></article><article><img src="assets/categories/card-den-san-vuon.jpg?v=20261208" alt="Đèn ngoại thất và sân vườn" loading="lazy"><h3>Đèn ngoại thất / sân vườn</h3><p>Chọn đèn cho lối đi, cây xanh, mặt tiền và các khu vực ngoài trời.</p><a href="san-pham/?category=den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat">Xem đèn ngoại thất ↗</a></article><article><img src="assets/categories/card-ray-nam-cham.jpg?v=20261208" alt="Sản phẩm hệ ray nam châm" loading="lazy"><h3>Hệ ray nam châm</h3><p>Ray, đèn và nguồn đi cùng để bố trí ánh sáng cho nhà ở và không gian trưng bày.</p><a href="san-pham/?category=ray-nam-cham">Xem hệ ray ↗</a></article></div><p>Thêm lựa chọn: nguồn LED · đèn âm trần · đèn trang trí · quạt trần · phụ kiện.</p><p>Đang chọn sản phẩm cho nhà phố, biệt thự, showroom, khách sạn hoặc sân vườn? Gửi ảnh hoặc mặt bằng để VH LIGHTING tư vấn.</p><a class="vh-intro-contact" href="https://zalo.me/0877933362">Tư vấn qua Zalo ↗</a></section>
+
+<section class="vh-projects" aria-labelledby="vh-projects-title"><div class="wrap"><p class="eyebrow">Không gian &amp; công trình</p><h2 id="vh-projects-title">Ánh sáng cho từng công trình</h2><p>Quan tâm đến các công trình VH LIGHTING đã cung cấp? Nhắn Zalo để trao đổi và xem hình ảnh công trình phù hợp với nhu cầu của bạn.</p><ul class="vh-project-types"><li><span aria-hidden="true">⌂</span>Nhà phố</li><li><span aria-hidden="true">◇</span>Biệt thự</li><li><span aria-hidden="true">▦</span>Showroom</li><li><span aria-hidden="true">✳</span>Sân vườn</li></ul><a class="vh-project-link" href="https://zalo.me/0877933362">Nhắn Zalo xem công trình ↗</a></div></section>
+
+    <nav id="san-pham" class="priority home-priority" aria-labelledby="home-priority-title">
+      <div class="wrap"><h2 id="home-priority-title">Danh mục sản phẩm</h2></div>
+      <div class="wrap priority-grid">
+        <a href="san-pham/?category=led-12v,led-24v"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-day-led.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Dây LED 12V/24V</span><span aria-hidden="true">↗</span></a>
+        <a href="san-pham/?category=nguon-led"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-nguon-led.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Nguồn LED 12V/24V</span><span aria-hidden="true">↗</span></a>
+        <a href="san-pham/?category=ray-nam-cham"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-ray-nam-cham.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Hệ ray nam châm</span><span aria-hidden="true">↗</span></a>
+        <a href="san-pham/?category=nhom"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-led-thanh-nhom.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Hệ nhôm định hình</span><span aria-hidden="true">↗</span></a>
+        <a href="san-pham/?category=den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-den-san-vuon.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Đèn sân vườn</span><span aria-hidden="true">↗</span></a>
+        <a href="catalogue/?group=quat-tran#quat-tran"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-quat-tran.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Quạt trần</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="wrap priority-all"><a class="link" href="san-pham/">Danh mục đầy đủ ↗</a></div>
+    </nav>
+
+    <nav class="site-contact" aria-label="Liên hệ nhanh">
+      <a href="https://zalo.me/0877933362">Zalo</a>
+      <a href="tel:0877933362">Gọi</a>
+      <a href="https://www.facebook.com/100004114682731" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.facebook.com/messages/t/100004114682731" target="_blank" rel="noopener">Messenger</a>
+    </nav>
+
+    <div class="wrap catalogue-actions"><p>Cần chọn mẫu cho không gian của bạn?</p><div class="actions"><a class="button button-dark" href="#bao-gia">Nhận báo giá ↗</a><a class="link" href="https://zalo.me/0877933362">Trao đổi qua Zalo ↗</a></div></div>
+
+    <section class="section dark" id="giai-phap" aria-labelledby="solutions-title">
+      <div class="wrap">
+        <div class="sectionhead">
           <div>
-            <strong>48V</strong>
-            <span>Ray nam châm</span>
+            <p class="eyebrow">Không gian trong nhà</p>
+            <h2 id="solutions-title">Ánh sáng theo công năng</h2>
           </div>
+
+        </div>
+        <div class="grid room-grid">
+          <article class="tile">
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/07-phong-khach.jpg?v=20261208" alt="Ba vùng sáng rọi lên tường phòng khách phía trên sofa" loading="lazy" decoding="async"></div>
+            <div class="tile-info">
+              <h3>Phòng khách</h3>
+              <p>Kết hợp ánh sáng chung với đèn rọi vào tranh hoặc mảng tường.</p>
+              <a class="link" href="san-pham/?category=led-12v">LED 12V <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="tile">
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/08-phong-ngu.jpg?v=20261208" alt="Đèn hắt trên đầu giường gỗ và điểm sáng đọc sách hai bên" loading="lazy" decoding="async"></div>
+            <div class="tile-info">
+              <h3>Phòng ngủ</h3>
+              <p>Dùng ánh sáng gián tiếp quanh đầu giường và đèn đọc sách riêng.</p>
+              <a class="link" href="san-pham/?category=nhom">Nhôm <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="tile">
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/09-phong-bep.jpg?v=20261208" alt="Đèn thả trên đảo bếp đá và đèn LED hắt dưới tủ" loading="lazy" decoding="async"></div>
+            <div class="tile-info">
+              <h3>Phòng bếp</h3>
+              <p>Bổ sung đèn dưới tủ trên để mặt bàn sáng khi sơ chế.</p>
+              <a class="link" href="giai-phap/phong-bep.html#nhom-san-pham">Chọn vật tư hắt tủ bếp <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="tile">
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/13-khong-gian-trung-bay.jpg?v=20261208" alt="Showroom chiếu sáng với ray đèn đen và mẫu đèn dọc hai bên tường" loading="lazy" decoding="async"></div>
+            <div class="tile-info">
+              <h3>Showroom</h3>
+              <p>Hướng đèn rọi vào từng cụm trưng bày và chừa ánh sáng nền cho lối đi.</p>
+              <a class="link" href="giai-phap/he-ray.html">Chọn vật tư hệ ray <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stone" id="cong-trinh" aria-labelledby="applications-title">
+      <div class="wrap">
+        <div class="sectionhead">
           <div>
-            <strong>12V/24V</strong>
-            <span>Led nội thất</span>
+            <p class="eyebrow">Ngoại thất</p>
+            <h2 id="applications-title">Ánh sáng cho mặt tiền và sân vườn</h2>
           </div>
-          <div>
-            <strong>Toàn quốc</strong>
-            <span>Hỗ trợ giao hàng</span>
-          </div>
+
         </div>
-      </div>
-
-      <div class="hero-card reveal">
-        <h3>Nhóm hàng bán chạy</h3>
-
-        <div class="hero-list">
-          <div>🔥 Đèn ray nam châm 48V</div>
-          <div>💡 Đèn âm trần - Spotlight - Downlight</div>
-          <div>✨ Led thanh nhôm nội thất</div>
-          <div>⚡ Nguồn LED 12V / 24V</div>
-          <div>🏠 Đèn trang trí nội thất</div>
-          <div>🌀 Quạt trần trang trí - quạt trần đèn</div>
-          <div>🏛️ Đèn cột nhà - đèn trụ cổng</div>
-          <div>🔦 Đèn pha hắt - hắt tường - hắt cây</div>
-          <div>🛠️ Phụ kiện thi công công trình</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES -->
-  <section class="section">
-    <div class="container">
-      <div class="section-title reveal">
-        <h2>Vì sao khách chọn VH Lighting?</h2>
-        <p>
-          Không chỉ bán đèn, chúng tôi hỗ trợ chọn đúng mẫu, đúng nguồn,
-          đúng công suất để công trình đẹp, bền và tiết kiệm hơn.
-        </p>
-      </div>
-
-      <div class="features">
-        <div class="feature reveal">
-          <div class="icon">💰</div>
-          <h3>Giá tốt</h3>
-          <p>Giá cạnh tranh cho khách lẻ, thợ, đại lý và đơn công trình.</p>
-        </div>
-
-        <div class="feature reveal">
-          <div class="icon">📦</div>
-          <h3>Đủ hàng</h3>
-          <p>Ray, đèn, nguồn, quạt trần, led nội thất và phụ kiện.</p>
-        </div>
-
-        <div class="feature reveal">
-          <div class="icon">🧰</div>
-          <h3>Tư vấn kỹ thuật</h3>
-          <p>Hỗ trợ chọn mẫu, tính nguồn, phối ánh sáng theo không gian.</p>
-        </div>
-
-        <div class="feature reveal">
-          <div class="icon">🚚</div>
-          <h3>Giao nhanh</h3>
-          <p>Đóng gói cẩn thận, hỗ trợ giao hàng toàn quốc.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRODUCTS -->
-  <section class="section products-section" id="san-pham">
-    <div class="container">
-      <div class="section-title reveal">
-        <h2>Sản phẩm nổi bật</h2>
-        <p>
-          Các dòng sản phẩm phù hợp cho nhà ở, showroom, cửa hàng,
-          công trình nội thất, thợ điện và đại lý.
-        </p>
-      </div>
-
-      <div class="products">
-        <div class="product reveal">
-          <div class="product-img product-slider" data-slider="thanhray">
-              <img src="img/sanpham/thanhray/1.jpg" alt="Đèn ray nam châm 48V VH Lighting ảnh 1" class="active" onerror="this.remove()">
-              <img src="img/sanpham/thanhray/2.jpg" alt="Đèn ray nam châm 48V VH Lighting ảnh 2"  onerror="this.remove()">
-              <img src="img/sanpham/thanhray/3.jpg" alt="Đèn ray nam châm 48V VH Lighting ảnh 3"  onerror="this.remove()">
-              <img src="img/sanpham/thanhray/4.jpg" alt="Đèn ray nam châm 48V VH Lighting ảnh 4"  onerror="this.remove()">
-              <img src="img/sanpham/thanhray/5.jpg" alt="Đèn ray nam châm 48V VH Lighting ảnh 5"  onerror="this.remove()">
-            <div class="slider-dots">
-              <span class="active"></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
+        <div class="grid">
+          <article class="tile">
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/10-nha-pho.jpg?v=20261208" alt="Nhà phố ba tầng với ánh sáng hắt trên mặt đứng, ban công và lối vào" loading="lazy" decoding="async"></div>
+            <div class="tile-info">
+              <h3>Nhà phố</h3>
+              <p>Phối đèn quanh cửa, bậc thềm và các mảng đứng của mặt tiền.</p>
+              <a class="link" href="giai-phap/nha-pho.html">Xem giải pháp <span aria-hidden="true">↗</span></a>
             </div>
-          </div>
-          <div class="product-content">
-            <span class="tag">Bán chạy</span>
-            <h3>Đèn ray nam châm 48V</h3>
-            <p>Spotlight, Tán Quang, Tiêu Điểm, Tiêu điểm gập dùng cho nhà phố, showroom, căn hộ.</p>
-            <div class="price">Liên hệ giá tốt</div>
-            <a href="#" onclick="baoGiaSanPham('ray')" class="btn btn-primary">Nhận báo giá</a>
-          </div>
-        </div>
-
-        <div class="product reveal">
-          <div class="product-img product-slider" data-slider="amtran">
-              <img src="img/sanpham/amtran/1.jpg" alt="Đèn âm trần spotlight VH Lighting ảnh 1" class="active" onerror="this.remove()">
-              <img src="img/sanpham/amtran/2.jpg" alt="Đèn âm trần spotlight VH Lighting ảnh 2"  onerror="this.remove()">
-              <img src="img/sanpham/amtran/3.jpg" alt="Đèn âm trần spotlight VH Lighting ảnh 3"  onerror="this.remove()">
-              <img src="img/sanpham/amtran/4.jpg" alt="Đèn âm trần spotlight VH Lighting ảnh 4"  onerror="this.remove()">
-              <img src="img/sanpham/amtran/5.jpg" alt="Đèn âm trần spotlight VH Lighting ảnh 5"  onerror="this.remove()">
-            <div class="slider-dots">
-              <span class="active"></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
+          </article>
+          <article class="tile">
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/11-biet-thu.jpg?v=20261208" alt="Biệt thự nhiệt đới có đèn dưới mái và ánh sáng phản chiếu trên mặt hồ" loading="lazy" decoding="async"></div>
+            <div class="tile-info">
+              <h3>Biệt thự</h3>
+              <p>Chiếu hắt vào vật liệu mặt đứng và bố trí ánh sáng riêng cho lối vào.</p>
+              <a class="link" href="giai-phap/biet-thu.html">Xem giải pháp <span aria-hidden="true">↗</span></a>
             </div>
-          </div>
-          <div class="product-content">
-            <span class="tag">Công trình</span>
-            <h3>Đèn âm trần - Spotlight</h3>
-            <p>Ánh sáng đẹp, nhiều công suất, phù hợp nhà ở, văn phòng, cửa hàng.</p>
-            <div class="price">Giá sỉ/lẻ tốt</div>
-            <a href="#" onclick="baoGiaSanPham('amtran')" class="btn btn-primary">Tư vấn mẫu</a>
-          </div>
-        </div>
-
-        <div class="product reveal">
-          <div class="product-img product-slider" data-slider="ledthanh">
-              <img src="img/sanpham/ledthanh/1.jpg" alt="Thanh nhôm định hình VH Lighting ảnh 1" class="active" onerror="this.remove()">
-              <img src="img/sanpham/ledthanh/2.jpg" alt="Thanh nhôm định hình VH Lighting ảnh 2"  onerror="this.remove()">
-              <img src="img/sanpham/ledthanh/3.jpg" alt="Thanh nhôm định hình VH Lighting ảnh 3"  onerror="this.remove()">
-              <img src="img/sanpham/ledthanh/4.jpg" alt="Thanh nhôm định hình VH Lighting ảnh 4"  onerror="this.remove()">
-              <img src="img/sanpham/ledthanh/5.jpg" alt="Thanh nhôm định hình VH Lighting ảnh 5"  onerror="this.remove()">
-            <div class="slider-dots">
-              <span class="active"></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
+          </article>
+          <article class="tile">
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/12-san-vuon.jpg?v=20261208" alt="Đèn cắm cỏ rọi lên dương xỉ và thân cây cạnh lối lát đá" loading="lazy" decoding="async"></div>
+            <div class="tile-info">
+              <h3>Sân vườn</h3>
+              <p>Dùng đèn cắm cỏ để rọi cây và đèn tầm thấp để thấy rõ lối đi.</p>
+              <a class="link" href="giai-phap/san-vuon.html">Xem giải pháp <span aria-hidden="true">↗</span></a>
             </div>
-          </div>
-          <div class="product-content">
-            <span class="tag">Nội thất</span>
-            <h3>Thanh nhôm định hình</h3>
-            <p>Đầy đủ các mã thanh nhôm tủ nội thất,showroom,hắt trần,chiếu sáng.</p>
-            <div class="price">Có combo đủ bộ</div>
-            <a href="#" onclick="baoGiaSanPham('ledthanh')" class="btn btn-primary">Xem combo</a>
-          </div>
-        </div>
-
-        <div class="product reveal">
-          <div class="product-img product-slider" data-slider="nguonled">
-              <img src="img/sanpham/nguonled/1.jpg" alt="Nguồn LED 12V 24V VH Lighting ảnh 1" class="active" onerror="this.remove()">
-              <img src="img/sanpham/nguonled/2.jpg" alt="Nguồn LED 12V 24V VH Lighting ảnh 2"  onerror="this.remove()">
-              <img src="img/sanpham/nguonled/3.jpg" alt="Nguồn LED 12V 24V VH Lighting ảnh 3"  onerror="this.remove()">
-              <img src="img/sanpham/nguonled/4.jpg" alt="Nguồn LED 12V 24V VH Lighting ảnh 4"  onerror="this.remove()">
-              <img src="img/sanpham/nguonled/5.jpg" alt="Nguồn LED 12V 24V VH Lighting ảnh 5"  onerror="this.remove()">
-            <div class="slider-dots">
-              <span class="active"></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-            </div>
-          </div>
-          <div class="product-content">
-            <span class="tag">Nguồn, Trấn lưu</span>
-            <h3>Nguồn LED 12V / 24V</h3>
-            <p>Nguồn đũa, nguồn tổ ong, nguồn mỏng, nguồn ngoài trời, nguồn đổ keo.</p>
-            <div class="price">Đủ công suất</div>
-            <a href="#" onclick="baoGiaSanPham('nguonled')" class="btn btn-primary">Hỏi công suất</a>
-          </div>
-        </div>
-
-        <div class="product reveal">
-          <div class="product-img product-slider" data-slider="trangtri">
-              <img src="img/sanpham/trangtri/1.jpg" alt="Đèn trang trí VH Lighting ảnh 1" class="active" onerror="this.remove()">
-              <img src="img/sanpham/trangtri/2.jpg" alt="Đèn trang trí VH Lighting ảnh 2"  onerror="this.remove()">
-              <img src="img/sanpham/trangtri/3.jpg" alt="Đèn trang trí VH Lighting ảnh 3"  onerror="this.remove()">
-              <img src="img/sanpham/trangtri/4.jpg" alt="Đèn trang trí VH Lighting ảnh 4"  onerror="this.remove()">
-              <img src="img/sanpham/trangtri/5.jpg" alt="Đèn trang trí VH Lighting ảnh 5"  onerror="this.remove()">
-            <div class="slider-dots">
-              <span class="active"></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-            </div>
-          </div>
-          <div class="product-content">
-            <span class="tag">Trang trí</span>
-            <h3>Đèn trang trí</h3>
-            <p>Đèn thả, đèn tường, đèn sân vườn, đèn decor cho nhà ở và quán.</p>
-            <div class="price">Nhiều mẫu đẹp</div>
-            <a href="#" onclick="baoGiaSanPham('trangtri')" class="btn btn-primary">Gửi mẫu cần tìm</a>
-          </div>
-        </div>
-
-        <div class="product reveal">
-          <div class="product-img product-slider" data-slider="phukien">
-              <img src="img/sanpham/phukien/1.jpg" alt="Phụ kiện LED VH Lighting ảnh 1" class="active" onerror="this.remove()">
-              <img src="img/sanpham/phukien/2.jpg" alt="Phụ kiện LED VH Lighting ảnh 2"  onerror="this.remove()">
-              <img src="img/sanpham/phukien/3.jpg" alt="Phụ kiện LED VH Lighting ảnh 3"  onerror="this.remove()">
-              <img src="img/sanpham/phukien/4.jpg" alt="Phụ kiện LED VH Lighting ảnh 4"  onerror="this.remove()">
-              <img src="img/sanpham/phukien/5.jpg" alt="Phụ kiện LED VH Lighting ảnh 5"  onerror="this.remove()">
-            <div class="slider-dots">
-              <span class="active"></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-            </div>
-          </div>
-          <div class="product-content">
-            <span class="tag">LED 12V/24V/220V </span>
-            <h3>Phụ kiện LED </h3>
-            <p>Dây điện, cuộn led 12v 24v, dimmer, cảm biến, phục vụ cho thợ thi công</p>
-            <div class="price">Báo giá nhanh</div>
-            <a href="#" onclick="baoGiaSanPham('phukien')" class="btn btn-primary">Liên hệ ngay</a>
-          </div>
-        </div>
-
-        <div class="product reveal">
-          <div class="product-img product-slider" data-slider="quattran">
-              <img src="img/sanpham/quattran/1.jpg" alt="Quạt trần trang trí VH Lighting ảnh 1" class="active" onerror="this.remove()">
-              <img src="img/sanpham/quattran/2.jpg" alt="Quạt trần trang trí VH Lighting ảnh 2"  onerror="this.remove()">
-              <img src="img/sanpham/quattran/3.jpg" alt="Quạt trần trang trí VH Lighting ảnh 3"  onerror="this.remove()">
-              <img src="img/sanpham/quattran/4.jpg" alt="Quạt trần trang trí VH Lighting ảnh 4"  onerror="this.remove()">
-              <img src="img/sanpham/quattran/5.jpg" alt="Quạt trần trang trí VH Lighting ảnh 5"  onerror="this.remove()">
-            <div class="slider-dots">
-              <span class="active"></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-            </div>
-          </div>
-          <div class="product-content">
-            <span class="tag">Nội thất</span>
-            <h3>Quạt trần</h3>
-            <p>Quạt trần trang trí, quạt trần đèn, có nhiều mã sản phẩm, bảo hành từ 3 năm</p>
-            <div class="price">Nhiều mẫu đẹp</div>
-            <a href="#" onclick="baoGiaSanPham('quattran')" class="btn btn-primary">Nhận báo giá</a>
-          </div>
-        </div>
-
-        <div class="product reveal">
-          <div class="product-img product-slider" data-slider="dencotnha">
-              <img src="img/sanpham/dencotnha/1.jpg" alt="Đèn cột nhà VH Lighting ảnh 1" class="active" onerror="this.remove()">
-              <img src="img/sanpham/dencotnha/2.jpg" alt="Đèn cột nhà VH Lighting ảnh 2"  onerror="this.remove()">
-              <img src="img/sanpham/dencotnha/3.jpg" alt="Đèn cột nhà VH Lighting ảnh 3"  onerror="this.remove()">
-              <img src="img/sanpham/dencotnha/4.jpg" alt="Đèn cột nhà VH Lighting ảnh 4"  onerror="this.remove()">
-              <img src="img/sanpham/dencotnha/5.jpg" alt="Đèn cột nhà VH Lighting ảnh 5"  onerror="this.remove()">
-            <div class="slider-dots">
-              <span class="active"></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-            </div>
-          </div>
-          <div class="product-content">
-            <span class="tag">Ngoại thất</span>
-            <h3>Đèn cột nhà</h3>
-            <p>Đèn cột cổng, đèn trụ cổng, đèn sân vườn, phù hợp nhà phố, biệt thự và công trình ngoài trời.</p>
-            <div class="price">Nhiều mẫu đẹp</div>
-            <a href="#" onclick="baoGiaSanPham('dencotnha')" class="btn btn-primary">Nhận báo giá</a>
-          </div>
-        </div>
-
-        <div class="product reveal">
-          <div class="product-img product-slider" data-slider="denphahat">
-              <img src="img/sanpham/denphahat/1.jpg" alt="Đèn pha hắt VH Lighting ảnh 1" class="active" onerror="this.remove()">
-              <img src="img/sanpham/denphahat/2.jpg" alt="Đèn pha hắt VH Lighting ảnh 2"  onerror="this.remove()">
-              <img src="img/sanpham/denphahat/3.jpg" alt="Đèn pha hắt VH Lighting ảnh 3"  onerror="this.remove()">
-              <img src="img/sanpham/denphahat/4.jpg" alt="Đèn pha hắt VH Lighting ảnh 4"  onerror="this.remove()">
-              <img src="img/sanpham/denphahat/5.jpg" alt="Đèn pha hắt VH Lighting ảnh 5"  onerror="this.remove()">
-            <div class="slider-dots">
-              <span class="active"></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-              <span ></span>
-            </div>
-          </div>
-          <div class="product-content">
-            <span class="tag">Công trình</span>
-            <h3>Đèn pha hắt</h3>
-            <p>Đèn pha LED, đèn hắt tường, hắt cây, hắt mặt tiền, dùng cho nhà ở, biển bảng, sân vườn và công trình.</p>
-            <div class="price">Đủ công suất</div>
-            <a href="#" onclick="baoGiaSanPham('denphahat')" class="btn btn-primary">Nhận báo giá</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- COMBO -->
-  <section class="section combo" id="combo">
-    <div class="container combo-grid">
-      <div class="combo-box reveal">
-        <span class="badge dark-badge">Giải pháp hiện đại</span>
-        <h2>Combo Ray Nam Châm 48V</h2>
-        <p>
-          Giải pháp chiếu sáng đẹp cho nhà phố, căn hộ, showroom,
-          shop thời trang và không gian nội thất cao cấp.
-        </p>
-
-        <ul>
-          <li>Thanh ray nam châm âm / nổi</li>
-          <li>Đèn Tán Quang, Tiêu Điểm, Tracklight, Tiêu điểm bẻ góc</li>
-          <li>Sử dụng điện 48v an toàn</li>
-          <li>Kết hợp thanh nhôm định hình, led 12v 24v </li>
-		  <li>Kết Hợp Spotlight âm trần hiện đại</li>
-          <li>Tư vấn phối đèn theo mặt bằng</li>
-        </ul>
-      </div>
-
-      <form class="quote-form reveal" id="bao-gia" onsubmit="sendZalo(event)">
-        <h3>Nhận báo giá nhanh</h3>
-
-        <input id="name" type="text" placeholder="Tên khách hàng" required />
-        <input id="phone" type="tel" placeholder="Số điện thoại" required />
-
-        <select id="need">
-          <option>Cần báo giá ray nam châm 48V</option>
-          <option>Cần báo giá led thanh nhôm</option>
-          <option>Cần báo giá đèn âm trần/panel</option>
-          <option>Cần báo giá nguồn LED</option>
-          <option>Cần báo giá đèn trang trí</option>
-          <option>Cần báo giá phụ kiện LED</option>
-          <option>Cần báo giá quạt trần</option>
-          <option>Cần báo giá đèn cột nhà</option>
-          <option>Cần báo giá đèn pha hắt</option>
-          <option>Cần tư vấn công trình</option>
-        </select>
-
-        <textarea id="note" rows="4" placeholder="Ghi chú: số lượng, kích thước, công trình..."></textarea>
-
-        <button class="btn btn-primary" type="submit">Gửi yêu cầu qua Zalo</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="section" id="quy-trinh">
-    <div class="container">
-      <div class="section-title reveal">
-        <h2>Quy trình mua hàng</h2>
-        <p>Đơn giản, nhanh gọn, phù hợp cho khách lẻ, thợ điện, đại lý và công trình.</p>
-      </div>
-
-      <div class="process">
-        <div class="step reveal">
-          <h3>Gửi nhu cầu</h3>
-          <p>Khách gửi mẫu, số lượng hoặc ảnh công trình qua Zalo.</p>
-        </div>
-
-        <div class="step reveal">
-          <h3>Tư vấn chọn hàng</h3>
-          <p>Hỗ trợ chọn mẫu, công suất, nguồn và phụ kiện phù hợp.</p>
-        </div>
-
-        <div class="step reveal">
-          <h3>Báo giá nhanh</h3>
-          <p>Gửi báo giá rõ ràng theo từng mã hàng và số lượng.</p>
-        </div>
-
-        <div class="step reveal">
-          <h3>Giao hàng</h3>
-          <p>Đóng gói kỹ, gửi hàng nhanh, hỗ trợ sau bán.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- REVIEWS -->
-  <section class="section reviews-section">
-    <div class="container">
-      <div class="section-title reveal">
-        <h2>Khách hàng nói gì?</h2>
-        <p>VH Lighting hướng tới bán hàng dễ hiểu, tư vấn thật và hỗ trợ lâu dài.</p>
-      </div>
-
-      <div class="reviews">
-        <div class="review reveal">
-          “Tư vấn ray nam châm rất dễ hiểu, đủ đèn đủ nguồn, lắp lên đẹp.”
-          <strong>Khách công trình nhà phố</strong>
+    <section class="section" id="bao-gia" aria-labelledby="quote-title">
+      <div class="wrap split quote-grid">
+        <div>
+          <p class="eyebrow">Catalogue và tư vấn</p>
+          <h2 id="quote-title">Tư vấn và nhận báo giá</h2>
+          <div id="tu-van"><div class="grid support-grid">
+          <article id="chu-nha"><h3>Chủ nhà</h3><a class="link" href="#bao-gia" data-need="Tư vấn cho chủ nhà">Trao đổi vị trí lắp <span aria-hidden="true">↗</span></a></article>
+          <article id="tho-dien"><h3>Thợ điện</h3><a class="link" href="#bao-gia" data-need="Tư vấn cho thợ điện">Gửi danh sách vật tư <span aria-hidden="true">↗</span></a></article>
+          <article id="thi-cong"><h3>Đơn vị thi công</h3><a class="link" href="#bao-gia" data-need="Tư vấn phương án chiếu sáng">Trao đổi phương án <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Đại lý</h3><a class="link" href="dai-ly/">Xem thông tin hợp tác <span aria-hidden="true">↗</span></a></article>
+        </div></div>
+          <p>Ghi thêm mã hàng hoặc số lượng nếu đã biết. Bạn có thể đính kèm ảnh, mặt bằng và danh sách vật tư trong Zalo.</p>
+          <div class="actions" id="lien-he"><a class="button button-dark" href="https://zalo.me/0877933362">Chat Zalo ↗</a><a class="link" href="tel:0877933362">Gọi 0877 933 362</a><a class="link" href="https://www.facebook.com/messages/t/100004114682731" target="_blank" rel="noopener">Messenger ↗</a></div>
         </div>
+        <form class="quote-form" aria-labelledby="quote-title">
+          <fieldset disabled>
+            <div class="form-pair">
+              <label>Tên khách hàng<input id="name" type="text" autocomplete="name" required></label>
+              <label>Số điện thoại<input id="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9.\s\-]{8,20}" title="Nhập số điện thoại từ 8 đến 20 ký tự, có thể gồm dấu +, khoảng trắng hoặc dấu gạch ngang." required></label>
+            </div>
+            <label>Nhu cầu
+              <select id="need">
+                <option>Nhận catalogue</option>
+                <optgroup label="Hỏi mẫu và báo giá"><option>LED 12V</option><option>LED 24V</option><option>LED IP68</option><option>LED 220V</option><option>LED Neon</option><option>Ray nam châm</option><option>Nhôm</option><option>Phụ kiện nhôm</option><option>Đèn trang trí</option></optgroup>
+                <optgroup label="Tư vấn và hợp tác">
+                  <option>Tư vấn cho chủ nhà</option>
+                  <option>Tư vấn cho thợ điện</option>
+                  <option>Tư vấn phương án chiếu sáng</option>
+                  <option>Hợp tác đại lý</option>
+                </optgroup>
+              </select>
+            </label>
+            <label>Ghi chú (không bắt buộc)<textarea id="note" rows="3"></textarea></label>
+            <button class="button button-dark" type="submit">Mở Zalo để gửi yêu cầu <span aria-hidden="true">↗</span></button>
+            <p class="form-help" id="quote-status" role="status">Bạn xác nhận gửi yêu cầu trong Zalo.</p>
+            <label id="quote-preview" hidden>Nội dung yêu cầu (có thể sao chép để gửi)<textarea id="quote-message" rows="6" readonly></textarea></label>
+          </fieldset>
+        </form>
+      </div>
+    </section>
 
-        <div class="review reveal">
-          “Giá tốt, gửi hàng nhanh, phù hợp cho thợ lấy nhiều mã.”
-          <strong>Thợ điện nội thất</strong>
+
+
+    <section class="section stone" id="dai-ly" aria-labelledby="dealer-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Hợp tác phân phối</p>
+          <h2 id="dealer-title">Đồng hành cùng đại lý và đơn vị thi công</h2>
+          <p>Gửi nhóm hàng, số lượng dự kiến và khu vực kinh doanh để trao đổi danh mục cung ứng và điều kiện hợp tác.</p>
+          <a class="button button-dark" href="dai-ly/">Trao đổi hợp tác <span aria-hidden="true">↗</span></a>
         </div>
+        <figure>
+          <div class="split-media"><img fetchpriority="low" src="assets/partnership/dealer-banner.jpg?v=20261208" alt="Quầy trưng bày mẫu đèn với các vùng sáng rọi trên bàn và tường" loading="lazy" decoding="async"></div>
 
-        <div class="review reveal">
-          “Led thanh nhôm nhiều loại, hỏi cái nào cũng tư vấn rõ.”
-          <strong>Khách làm tủ bếp</strong>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split faq">
+        <h2 id="faq-title">Câu hỏi thường gặp</h2>
+        <div>
+          <details><summary>Làm thế nào để nhận báo giá?</summary><p>Chọn nhóm đèn, ghi mã mẫu và số lượng nếu đã biết, rồi gửi qua Zalo từ <a href="#bao-gia">mục nhận báo giá</a>.</p></details>
+          <details><summary>Cần chuẩn bị gì để được tư vấn bố trí đèn?</summary><p>Gửi kích thước phòng, chiều cao trần, vị trí cần chiếu sáng và ảnh hoặc mặt bằng nếu có.</p></details>
+          <details><summary>Đại lý có thể trao đổi qua kênh nào?</summary><p>Chọn <a href="#bao-gia" data-need="Hợp tác đại lý">Hợp tác đại lý</a> để gửi nhóm hàng quan tâm và khu vực kinh doanh qua Zalo.</p></details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="lien-he">
-    <div class="container reveal">
-      <h2>Cần báo giá đèn LED, quạt trần hôm nay?</h2>
-      <p>Gửi nhu cầu cho VH Lighting để được tư vấn mẫu phù hợp và giá tốt nhất.</p>
+</main>
 
-      <div class="cta-row center">
-        <a href="tel:0877933362" class="btn btn-secondary">Gọi 0877 933 362</a>
-        <a href="https://zalo.me/0877933362" class="btn btn-primary">Chat Zalo ngay</a>
-        <a href="https://www.facebook.com/messages/t/100004114682731" target="_blank" rel="noopener" class="btn btn-facebook">Nhắn Facebook ngay</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container footer-grid">
+  <footer class="foot dark shared-chrome">
+    <div class="wrap footgrid">
       <div>
-        <h3>VH Lighting</h3>
-        <p>
-VH Lighting chuyên cung cấp giải pháp chiếu sáng hiện đại cho nhà ở, cửa hàng, showroom, văn phòng và công trình dân dụng. Sản phẩm nổi bật gồm đèn ray nam châm 48V, LED nội thất, đèn âm trần, đèn panel, nguồn LED, phụ kiện chiếu sáng, quạt trần trang trí và đèn dân dụng.
-         </p>
-		 <p1>
-Chúng tôi cam kết mang đến sản phẩm chất lượng, giá cạnh tranh, tư vấn nhiệt tình, dễ dàng thi công.
-        </p1>
+        <a class="wordmark" href="index.html" aria-label="VH LIGHTING – Về đầu trang"><span>VH</span> LIGHTING</a>
+        <p>Chiếu sáng kiến trúc và nội thất</p>
       </div>
-
       <div>
-        <h3>Liên hệ</h3>
-        <p>Hotline/Zalo: 0877 933 362</p>
-        <p>Website: vulighting.com</p>
-        <p>Địa chỉ: 179 Vĩnh Hưng, Hoàng Mai, Hà Nội</p>
-	    <p>Đỉnh Bàn,Thạch Hà, Hà Tĩnh</p>
-		<p>vatvuhoanglighting@gmail.com</p>
+        <h2>Khám phá</h2>
+        <a href="san-pham/">Danh mục sản phẩm</a>
+        <a href="giai-phap/">Giải pháp chiếu sáng</a>
+        <a href="catalogue/">Catalogue và báo giá</a>
+        <a href="dai-ly/">Hợp tác đại lý</a>
+        <a href="lien-he/">Liên hệ</a>
       </div>
-
       <div>
-        <h3>Sản phẩm chính</h3>
-        <p>Ray nam châm 48V</p>
-        <p>Led thanh nhôm</p>
-        <p>Đèn âm trần - Panel</p>
-        <p>Đèn trang trí</p>
-        <p>Nguồn LED 12V / 24V</p>
-        <p>Phụ kiện LED</p>
-        <p>Quạt trần</p>
-        <p>Đèn cột nhà</p>
-        <p>Đèn pha hắt</p>
+        <h2>Liên hệ</h2>
+        <address>
+          <a href="tel:0877933362">0877 933 362</a>
+          <a href="mailto:vatvuhoanglighting@gmail.com">vatvuhoanglighting@gmail.com</a>
+          <span>179 Vĩnh Hưng, Hoàng Mai, Hà Nội</span>
+          <span>Đỉnh Bàn, Thạch Hà, Hà Tĩnh</span>
+        </address>
       </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <a href="privacy.html">Chính sách bảo mật</a>
+      <a href="https://www.facebook.com/100004114682731" target="_blank" rel="noopener">Facebook <span aria-hidden="true">↗</span></a>
+      <a href="https://www.facebook.com/messages/t/100004114682731" target="_blank" rel="noopener">Messenger <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 
-  <!-- FLOATING BUTTONS -->
-  <div class="floating">
-    <a class="facebook-float" href="https://www.facebook.com/100004114682731" target="_blank" rel="noopener">Facebook</a>
-    <a class="zalo" href="https://zalo.me/0877933362">Zalo</a>
-    <a class="call" href="tel:0877933362">Gọi ngay</a>
-  </div>
+  <script>
+    (() => {
+      // The first scene can paint using the styles in the document head.
+      const image = document.querySelector("#hero-image img");
+      const interactions = ["pointerdown", "keydown", "scroll"];
+      let observer;
+      let loaded = false;
+      const deadline = setTimeout(loadRest, 1500);
 
-  <script src="script.js"></script>
+      function loadRest() {
+        if (loaded) return;
+        loaded = true;
+        clearTimeout(deadline);
+        observer?.disconnect();
+        for (const type of interactions) window.removeEventListener(type, loadRest);
+        for (const href of ["style.css?v=20261208-menu2", "css/site-contact.css?v=20261208"]) {
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = href;
+          document.head.append(link);
+        }
+        const script = document.createElement("script");
+        script.src = "script.js?v=20261208-menu2";
+        document.head.append(script);
+      }
+
+      for (const type of interactions) window.addEventListener(type, loadRest, { passive: true, once: true });
+      if (window.PerformanceObserver?.supportedEntryTypes?.includes("largest-contentful-paint")) {
+        observer = new PerformanceObserver(list => {
+          if (list.getEntries().some(entry => entry.element === image)) loadRest();
+        });
+        observer.observe({ type: "largest-contentful-paint", buffered: true });
+      } else {
+        image.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(loadRest)));
+      }
+    })();
+  </script>
 </body>
 </html>

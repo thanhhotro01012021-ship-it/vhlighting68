@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">640-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Bản vẽ kỹ thuật</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 7 6" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3L0 6Z" fill="#817767"/>
+    </marker>
+  </defs>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">640-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M128 184H141L154 159L160 155H172L163 175H357L348 155H360L366 159L379 184H392V190H128Z" fill="#e4ded2" fill-rule="evenodd" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M155 176L161 142Q164 121 186 121H334Q356 121 359 142L365 176H356L351 144Q349 129 334 129H186Q171 129 169 144L164 176Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M370 121H420M396 190H420"/>
+    <path d="M416 121V190" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M165 172H355" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M128 194V220M392 194V220"/>
+    <path d="M128 216H392" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="19" font-weight="700">
+    <text x="425" y="161.5" text-anchor="start">6</text>
+    <text x="260" y="165" text-anchor="middle">13</text>
+    <text x="260" y="235" text-anchor="middle">18</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>

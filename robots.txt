@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thanhhotro01012021-ship-it.github.io/vhlighting68/sitemap.xml

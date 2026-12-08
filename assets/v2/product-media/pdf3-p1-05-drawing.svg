@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 460 310" role="img" aria-labelledby="title desc">
+  <title id="title">601-VH · pdf3-p1-05</title>
+  <desc id="desc">Mặt cắt tham chiếu, số in trên catalogue: 15.5, 10.5, 15.5.</desc>
+  <rect width="460" height="310" fill="#faf8f2"/>
+  <text x="22" y="29" fill="#222" font-family="Arial,sans-serif" font-size="22" font-weight="700">601-VH</text>
+  <path d="M160 66V221H315V211H170V66ZM170 134L249 211H262L170 120Z" fill="#d9d6d1" stroke="#484641" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M160 66C239 66 315 135 315 219H306C306 144 236 76 160 76Z" fill="#c78030" stroke="#7c4b19" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M145 64H133V221H145M160 230V238H315V230M181 140L245 202" fill="none" stroke="#746d61" stroke-width="1.5"/>
+  <g fill="#222" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700"><text x="107" y="153">15.5</text><text x="232" y="132">10.5</text><text x="238" y="259">15.5</text></g>
+  <path d="M22 268H438" stroke="#ded6c8"/>
+  <text x="22" y="292" fill="#514b43" font-family="Arial,sans-serif" font-size="16">Mặt cắt tham chiếu · Catalogue trang 1</text>
+</svg>

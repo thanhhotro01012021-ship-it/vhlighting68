@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">5010C-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Bản vẽ kỹ thuật</desc>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">5010C-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M103 152.7H143.7V171.1H147.7V175.1H143.7V181.2H148.7V185.2H143.7V194H376.3V185.2H371.3V181.2H376.3V175.1H372.3V171.1H376.3V152.7H417V156.7H380.8V201H139.2V156.7H103V152.7Z" fill-rule="evenodd" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M142.7 152.7V157.2L144.7 159.7V166.1H142.7V169.1H148.7V166.1L150.7 163.1V157.2H369.3V163.1L371.3 166.1V169.1H377.3V166.1H375.3V159.7L377.3 157.2V152.7Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M70 152.7H99M70 201H135.2M79 152.7V201M75 156.7l8 -8M75 205l8 -8"/>
+    <path d="M103 148.7V133.7M417 148.7V133.7M103 138.7H417M99 142.7l8 -8M413 142.7l8 -8"/>
+    <path d="M139.2 205V229M380.8 205V229M139.2 222H380.8M135.2 226l8 -8M376.8 226l8 -8"/>
+    <path d="M146.5 193V183M373.5 193V183M146.5 188H373.5M142.5 192l8 -8M369.5 192l8 -8"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="70" y="183.9" text-anchor="end">10</text>
+    <text x="260" y="132.7" text-anchor="middle">65</text>
+    <text x="260" y="241" text-anchor="middle">50</text>
+    <text x="260" y="182" text-anchor="middle">47</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>

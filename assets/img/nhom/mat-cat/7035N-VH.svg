@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">7035N-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Bản vẽ kỹ thuật</desc>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">7035N-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M158 99H162.5V132.7H169.5V140.7H166.5V136.7H162.5V164.3H170.5V160.3H173.5V166.3L180.5 176.3L194.7 188H197.7L201.7 185H205.7V188H314.3V185H318.3L322.3 188H325.3L339.5 176.3L346.5 166.3V160.3H349.5V164.3H357.5V136.7H353.5V140.7H350.5V132.7H357.5V99H362V103V201H357.5V194H328.3V198H332.3V201H318.3V198H322.3V194H281V201H272V197H276V194H244V197H248V201H239V194H197.7V198H201.7V201H187.7V198H191.7V194H162.5V201H158V103V99Z M162.5 185V169.3H169.5L177.5 180.3L186.7 185Z M357.5 185V169.3H350.5L342.5 180.3L333.3 185Z" fill-rule="evenodd" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M161.5 99V103.5L163.5 106V122.6H161.5V127.6H167.5V122.6L169.5 119.6V103.5H350.5V119.6L352.5 122.6V127.6H358.5V122.6H356.5V106L358.5 103.5V99Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M125 99H154M125 201H154M134 99V201M130 103l8 -8M130 205l8 -8"/>
+    <path d="M158 205V229M362 205V229M158 222H362M154 226l8 -8M358 226l8 -8"/>
+    <path d="M201.7 187V177M318.3 187V177M201.7 182H318.3M197.7 186l8 -8M314.3 186l8 -8"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="125" y="157" text-anchor="end">35</text>
+    <text x="260" y="241" text-anchor="middle">70</text>
+    <text x="260" y="176" text-anchor="middle">40</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>

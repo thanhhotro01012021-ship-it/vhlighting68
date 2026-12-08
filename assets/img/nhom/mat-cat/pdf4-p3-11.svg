@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">GV3810-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Hình tham chiếu theo catalogue BG-VH âm trần phào, trang 3, ô GV3810-VH-MS. Các số đọc được từ hình in. Sơ đồ góc nối nhìn theo hình in ở ô sản phẩm. Hai màu dùng cùng hình nguồn.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 7 6" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3L0 6Z" fill="#817767"/>
+    </marker>
+  </defs>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">GV3810-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M260 85L310 132L268 172L309 210L354 168L361 175L309 224L260 179L211 224L159 175L166 168L211 210L252 172L210 132Z M260 99L224 132L260 165L296 132Z" fill="#e4ded2" fill-rule="evenodd" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M268 81L316 126" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M201 201L242 164" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M320 229L365 187" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="19" font-weight="700">
+    <text x="308" y="96" text-anchor="middle">18</text>
+    <text x="204" y="176" text-anchor="middle">18</text>
+    <text x="360" y="225" text-anchor="middle">18</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>

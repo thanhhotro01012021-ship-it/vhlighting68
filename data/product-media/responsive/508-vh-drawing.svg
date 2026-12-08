@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 480 280" role="img" aria-labelledby="title desc">
+  <title id="title">508-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Sơ đồ tham chiếu. Rộng cả cánh 23.5, cao 6.5, rộng lọt lòng 12.4, rộng đáy 16.5. Nguồn không ghi đơn vị trên hình.</desc>
+  <rect width="480" height="280" fill="#faf8f2"/>
+  <text x="24" y="32" fill="#37332d" font-family="Arial, sans-serif" font-size="19">508-VH · Mặt cắt thanh nhôm</text>
+  <path d="M77 102H403V116H363L355 125V146H349C338 147 338 153 349 154H355V175H125V154H131C142 153 142 147 131 146H125V125L117 116H77Z" fill="#e3ddd1" stroke="#37332d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M139 112Q240 92 341 112L334 119V146H326V120Q240 102 154 120V146H146V119Z" fill="#bd792a" stroke="#7c491b" stroke-width="1.4"/>
+  <path d="M77 98V66M403 98V66M77 76H403M73 80L81 72M399 80L407 72M61 102H72M61 175H119M65 102V175M61 106L69 98M61 179L69 171M154 152V166M326 152V166M154 161H326M150 165L158 157M322 165L330 157M125 180V211M355 180V211M125 201H355M121 205L129 197M351 205L359 197" fill="none" stroke="#817767" stroke-width="1.3"/>
+  <g fill="#37332d" text-anchor="middle" font-family="Arial, sans-serif" font-size="16">
+    <text x="240" y="68">23.5</text><text x="44" y="143">6.5</text>
+    <text x="240" y="153">12.4</text><text x="240" y="221">16.5</text>
+  </g>
+  <path d="M24 235H456" stroke="#ded6c8"/>
+  <text x="24" y="257" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Catalogue không ghi đơn vị</text>
+</svg>

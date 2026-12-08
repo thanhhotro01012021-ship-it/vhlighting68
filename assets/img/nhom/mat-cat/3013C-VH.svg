@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">3013C-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Bản vẽ kỹ thuật</desc>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">3013C-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M191.4 130.6H328.6V171.7H420v4H328.6V189H320.70000000000005V182h2V170.7h-2V136.6H199.3V170.7h-2V182h2V189H191.4V175.7H100v-4H191.4Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M198.3 168.7h4V182h-1V185H318.7V182h-1V168.7h4V189H198.3Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M100 167.7V108.6M420 167.7V108.6M100 113.6H420M96 117.6l8 -8M416 117.6l8 -8"/>
+    <path d="M187.4 130.6H69M187.4 190H69M79 130.6V190M75 134.6l8 -8M75 194l8 -8"/>
+    <path d="M191.4 195V229M328.6 195V229M191.4 222H328.6M187.4 226l8 -8M324.6 226l8 -8"/>
+    <path d="M198.3 182V171M321.7 182V171M198.3 176H321.7M194.3 180l8 -8M317.7 180l8 -8"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="260" y="107.6" text-anchor="middle">70</text>
+    <text x="70" y="167.3" text-anchor="end">13</text>
+    <text x="260" y="241" text-anchor="middle">30</text>
+    <text x="260" y="170" text-anchor="middle">27</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>

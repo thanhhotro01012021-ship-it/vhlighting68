@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 460 310" role="img" aria-labelledby="title desc">
+  <title id="title">789C-VH · pdf3-p1-08</title>
+  <desc id="desc">Mặt cắt tham chiếu, số in trên catalogue: 12, 6, 9, 7.5.</desc>
+  <rect width="460" height="310" fill="#faf8f2"/>
+  <text x="22" y="29" fill="#222" font-family="Arial,sans-serif" font-size="22" font-weight="700">789C-VH</text>
+  <path d="M126 68H177V83H172V210H288V83H283V68H334V79H306V220H154V79H126Z" fill="#d9d6d1" stroke="#484641" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M175 69H285L280 81H274V123H263V80H197V123H186V81H180Z" fill="#c78030" stroke="#7c4b19" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M126 65V52H334V65M180 192H280M337 76H343V220H310M154 228V235H306V228" fill="none" stroke="#746d61" stroke-width="1.5"/>
+  <g fill="#222" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700"><text x="230" y="48">12</text><text x="230" y="188">6</text><text x="358" y="151">9</text><text x="230" y="259">7.5</text></g>
+  <path d="M22 268H438" stroke="#ded6c8"/>
+  <text x="22" y="292" fill="#514b43" font-family="Arial,sans-serif" font-size="16">Mặt cắt tham chiếu · Catalogue trang 1</text>
+</svg>

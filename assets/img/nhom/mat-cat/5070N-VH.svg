@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">5070N-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Bản vẽ kỹ thuật</desc>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">5070N-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M222.67 79 L224.31 79 L224.31 109.24 L226.2 109.24 L226.2 110.88 L224.31 110.88 L224.31 154.04 L226.1 154.04 L226.1 155.68 L225.34 155.68 L225.34 157.33 L224.31 157.33 L224.31 185.77 L295.69 185.77 L295.69 157.33 L294.66 157.33 L294.66 155.68 L293.9 155.68 L293.9 154.04 L295.69 154.04 L295.69 110.88 L293.8 110.88 L293.8 109.24 L295.69 109.24 L295.69 79 L297.33 79 L297.33 80.64 L297.33 80.64 L297.33 187.42 L222.67 187.42 L222.67 80.64 L222.67 80.64Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M222.67 185.77 L297.33 185.77 L297.33 187.42 L222.67 187.42Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M222.67 185.77H250.29V181.44H269.71V185.77H297.33V191H267.47V184.43H252.53V191H222.67Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M224.83 79 L295.17 79 L295.17 93.93 L292.89 93.93 L292.89 92.59 L291.67 92.59 L291.67 83 L228.33 83 L228.33 92.59 L227.11 92.59 L227.11 93.93 L224.83 93.93Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M224.31 117.08 L233.87 131.64 L286.13 131.64 L295.69 117.08 L295.69 118.72 L286.88 133.58 L233.12 133.58 L224.31 118.72Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M197.67 79H218.67M197.67 191H218.67M207.67 79V191M203.67 83l8 -8M203.67 195l8 -8"/>
+    <path d="M233.87 131.64V117.64M286.13 131.64V117.64M233.87 122.64H286.13M229.87 126.64l8 -8M282.13 126.64l8 -8"/>
+    <path d="M222.67 195V229M297.33 195V229M222.67 222H297.33M218.67 226l8 -8M293.33 226l8 -8"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="198.67" y="142" text-anchor="end">75</text>
+    <text x="260" y="116.64" text-anchor="middle">35</text>
+    <text x="260" y="241" text-anchor="middle">50</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>

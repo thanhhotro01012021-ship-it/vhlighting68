@@ -1,0 +1,107 @@
+[
+  {
+    "slug": "led-12v",
+    "name": "LED 12V",
+    "description": "Các mẫu dây LED dán 12V theo catalogue."
+  },
+  {
+    "slug": "led-24v",
+    "name": "LED 24V",
+    "description": "Dây LED dán và LED thấu kính 24V theo catalogue."
+  },
+  {
+    "slug": "led-ip68",
+    "name": "LED IP68",
+    "description": "Các mẫu LED IP68 trong catalogue."
+  },
+  {
+    "slug": "led-220v",
+    "name": "LED 220V",
+    "description": "Các mẫu dây LED 220V IP65 theo catalogue."
+  },
+  {
+    "slug": "led-neon",
+    "name": "LED Neon",
+    "description": "Các mẫu LED Neon 12V và 220V trong catalogue."
+  },
+  {
+    "slug": "ray-nam-cham",
+    "name": "Hệ ray nam châm",
+    "description": "Thanh ray, đèn, nguồn và phụ kiện ray nam châm theo catalogue."
+  },
+  {
+    "slug": "nhom",
+    "name": "Nhôm nẹp định hình",
+    "description": "Thanh nhôm định hình cho dây LED. Xem riêng nhôm phào, nhôm góc và phụ kiện."
+  },
+  {
+    "slug": "nhom-phao-thach-cao",
+    "name": "Nhôm phào thạch cao",
+    "description": "Thanh nhôm phào, thanh nắp mica, thanh thẳng và uốn cong cho trần, vách thạch cao."
+  },
+  {
+    "slug": "nhom-goc",
+    "name": "Nhôm góc",
+    "description": "Góc nhôm chỉ trần và nhôm dùng ở góc trần, vách, sàn."
+  },
+  {
+    "slug": "phu-kien-nhom",
+    "name": "Phụ kiện thanh nhôm",
+    "description": "Nối thanh nhôm, móc treo và bát suốt áo theo catalogue."
+  },
+  {
+    "slug": "den-trang-tri",
+    "name": "Đèn trang trí",
+    "description": "Các mẫu đèn trang trí từ ảnh nguồn hiện có; thông số chưa có trong bốn PDF ghi đang cập nhật."
+  },
+  {
+    "slug": "led-thanh-nhom",
+    "name": "Thanh nhôm định hình",
+    "description": "PDF 3, trang 1–3. Tài liệu không in tiêu đề nhóm tổng hoặc nhóm con; giữ thứ tự các mã như nguồn."
+  },
+  {
+    "slug": "den-am-tran",
+    "name": "Đèn âm trần",
+    "description": "Spotlight, downlight và panel cho chiếu sáng tổng thể hoặc tạo điểm nhấn."
+  },
+  {
+    "slug": "nguon-led",
+    "name": "Nguồn LED 12V/24V",
+    "description": "Nguồn dây LED 24 V DC theo mã và công suất. Hỏi mẫu 12 V DC để xác nhận điện áp và tải."
+  },
+  {
+    "slug": "phu-kien-led",
+    "name": "Phụ kiện LED",
+    "description": "Chưa có mã đầu nối, bộ điều chỉnh hoặc cảm biến cho dây LED trong danh mục."
+  },
+  {
+    "slug": "phu-kien",
+    "name": "Phụ kiện chiếu sáng",
+    "description": "Jack nối, dimmer, cảm biến và phụ kiện lắp đặt."
+  },
+  {
+    "slug": "quat-tran",
+    "name": "Quạt trần đèn",
+    "description": "Quạt trần trang trí và quạt trần đèn."
+  },
+  {
+    "slug": "den-san-vuon",
+    "name": "Đèn sân vườn",
+    "description": "Đèn chiếu cây, đèn cắm cỏ, đèn dẫn lối và chiếu sáng cảnh quan từ VH LIGHTING."
+  },
+  {
+    "slug": "den-ngoai-that",
+    "name": "Đèn ngoại thất",
+    "description": "Đèn cột nhà, đèn pha và đèn hắt mặt đứng. Liên hệ để xác nhận mẫu."
+  },
+  {
+    "slug": "den-cot-nha",
+    "name": "Đèn cột nhà",
+    "description": "Nhóm đèn cột nhà và trụ cổng theo danh mục gốc."
+  },
+  {
+    "slug": "den-pha-hat",
+    "name": "Đèn pha hắt",
+    "description": "Đèn pha và đèn hắt cho công trình."
+  }
+]

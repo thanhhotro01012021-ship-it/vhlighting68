@@ -1,0 +1,71 @@
+.supply-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.supply-heading .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.supply-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.supply-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--stone);
+  border-bottom: 1px solid var(--line);
+}
+
+.supply-grid .card-body { padding: 18px; }
+
+.supply-form {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.supply-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.supply-options select { padding: 8px; }
+.supply-form .button { padding: 10px; }
+
+.supply-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-height: 90dvh;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.supply-dialog::backdrop { background: #1a1b18d9; }
+.supply-dialog h2 { font-size: 2rem; margin-bottom: 16px; }
+.supply-dialog .field { margin-bottom: 12px; }
+.dialog-close { display: flex; justify-content: end; }
+.dialog-close .button { padding: 8px 14px; }
+.quote-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 8px; }
+
+@media (max-width: 900px) {
+  .supply-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .supply-grid { grid-template-columns: minmax(0, 1fr); }
+}

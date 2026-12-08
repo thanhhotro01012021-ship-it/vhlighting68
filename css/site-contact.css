@@ -1,0 +1,68 @@
+.site-contact { display: none; }
+
+@media (min-width: 761px) {
+  .products-page > .site-contact {
+    position: fixed;
+    z-index: 8;
+    inset: auto 14px 18px auto;
+    display: grid;
+    border: 1px solid #847054;
+    box-shadow: 0 6px 18px #100f0d30;
+  }
+  #trang-chu .site-contact {
+    display: flex;
+    justify-content: center;
+    border-block-end: 1px solid #575248;
+  }
+  :is(#trang-chu, .products-page) .site-contact {
+    background: #1a1b18;
+    color: #f8f5ed;
+  }
+  :is(#trang-chu, .products-page) .site-contact a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    color: inherit;
+    font-size: .875rem;
+    text-decoration: none;
+  }
+  .products-page > .site-contact a + a { border-block-start: 1px solid #575248; }
+  #trang-chu .site-contact a + a { border-inline-start: 1px solid #575248; }
+  :is(#trang-chu, .products-page) .site-contact a:first-child { color: #dfbd87; }
+  :is(#trang-chu, .products-page) .site-contact a:is(:hover, :focus-visible) { background: #393127; }
+}
+
+@media (max-width: 760px) {
+  body:has(.site-contact) {
+    padding-bottom: calc(54px + env(safe-area-inset-bottom));
+  }
+  html:has(.site-contact) {
+    scroll-padding-bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+  .site-contact {
+    position: fixed;
+    z-index: 8;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #1a1b18;
+    color: #f8f5ed;
+    border-block-start: 1px solid #575248;
+    text-align: center;
+  }
+  #trang-chu:has(.site-nav.is-open) .site-contact { display: none; }
+  .site-contact a {
+    display: grid;
+    place-items: center;
+    min-height: 54px;
+    color: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .site-contact a + a { border-inline-start: 1px solid #575248; }
+  .site-contact a:first-child { color: #dfbd87; }
+  .site-contact a:focus-visible { outline: 2px solid #dfbd87; outline-offset: -4px; }
+}

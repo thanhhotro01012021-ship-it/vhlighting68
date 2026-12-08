@@ -1,0 +1,5 @@
+/* Natural-size catalogue previews; replacing img src needs no layout changes. */
+.kit-card .profile-product-media{aspect-ratio:3/2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:#fffdf8;border:1px solid #191a1b18}
+.kit-card .profile-product-media img{width:auto;max-width:100%;height:auto;max-height:140px;aspect-ratio:auto;object-fit:contain;background:transparent}
+.profile-product-media__label{display:block;color:#5c5852;text-align:center;font-size:13px;line-height:1.6;letter-spacing:.03em}
+.profile-product-media__label strong{display:block;color:#191a1b;font-size:18px;font-weight:600}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">325-VH — mặt cắt thanh nhôm</title>
+  <desc id="desc">Bản vẽ kỹ thuật</desc>
+  <rect width="520" height="280" fill="#faf8f2"/>
+  <path d="M28 65H492M28 246H492" stroke="#ded6c8"/>
+  <text x="28" y="33" fill="#21211e" font-family="Georgia, serif" font-size="24">325-VH</text>
+  <text x="28" y="53" fill="#675f53" font-family="Arial, sans-serif" font-size="12">Mặt cắt thanh nhôm</text>
+
+  <path d="M100 105H127V115L134 121V128L225 199H295L386 128V121L393 115V105H420V111H400L397 125L300 208H220L123 125L120 111H100Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M124 105H396V122H390V117H387V110H133V117H130V122H124Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#817767" stroke-width="1.25" fill="none">
+    <path d="M100 101V86M420 101V86M100 91H420M96 95l8 -8M416 95l8 -8"/>
+    <path d="M96 105H68M216 208H68M78 105V208M74 109l8 -8M74 212l8 -8"/>
+    <path d="M225 198V183M295 198V183M225 188H295M221 192l8 -8M291 192l8 -8"/>
+    <path d="M100 111L96 114L260 241L424 114L420 111M92 118l8 -8M420 110l8 8M256 245l8 -8M256 237l8 8"/>
+  </g>
+  <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="260" y="85" text-anchor="middle">90</text>
+    <text x="68" y="164" text-anchor="end">36.3</text>
+    <text x="260" y="182" text-anchor="middle">20</text>
+    <text x="164" y="184" text-anchor="middle" fill="#a64435" transform="rotate(38 164 184)">60.8</text>
+    <text x="356" y="184" text-anchor="middle" fill="#a64435" transform="rotate(-38 356 184)">60.8</text>
+  </g>
+  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+  <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+</svg>
