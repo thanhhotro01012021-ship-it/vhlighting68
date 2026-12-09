@@ -454,7 +454,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         && (!sourceOnly || isSupply(product, variant))
         && (namedGroup || matchesText(product, variant))
         && (!$('power').value || powerKey(variant) === $('power').value)
-        && (!supplyVoltage || voltageChoices(variant).includes(supplyVoltage + ' V'))
+        // An exact catalogue name can include a voltage that differs from a model's documented output.
+        && (!supplyVoltage || voltageChoices(variant).includes(supplyVoltage + ' V')
+          || (product.category === LED_SUPPLIES && normalize(product.name) === query))
         && (!$('color').value || colorChoices(variant).includes($('color').value));
       const matches = [];
       const hasFilters = !!($('power').value || voltage || $('color').value || supplyVoltage);

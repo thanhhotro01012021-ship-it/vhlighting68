@@ -243,7 +243,7 @@
   </style>
   <noscript>
     <link rel="stylesheet" href="style.css?v=20261209-menu">
-    <link rel="stylesheet" href="css/site-contact.css?v=20261209-icons">
+    <link rel="stylesheet" href="css/site-contact.css?v=20261209-quick-contact">
   </noscript>
   <style>
     #san-pham .priority-grid > a > .category-photo { background: #f5f2ed; }
@@ -326,7 +326,7 @@
             <span>Tán quang</span>
           </button>
           <button class="hero-detail" type="button" data-detail="2" aria-controls="hero-image" aria-pressed="false">
-            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-focus-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low" width="320" height="180"></picture>
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-focus-owner.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low" width="800" height="500"></picture>
             <span>Tiêu điểm</span>
           </button>
           <button class="hero-detail" type="button" data-detail="3" aria-controls="hero-image" aria-pressed="false">
@@ -595,14 +595,14 @@
         clearTimeout(deadline);
         observer?.disconnect();
         for (const type of interactions) window.removeEventListener(type, loadRest);
-        for (const href of ["style.css?v=20261209-menu", "css/site-contact.css?v=20261209-icons"]) {
+        for (const href of ["style.css?v=20261209-menu", "css/site-contact.css?v=20261209-quick-contact"]) {
           const link = document.createElement("link");
           link.rel = "stylesheet";
           link.href = href;
           document.head.append(link);
         }
         const script = document.createElement("script");
-        script.src = "script.js?v=20261209-quote";
+        script.src = "script.js?v=20261209-quick-contact";
         document.head.append(script);
       }
 

@@ -1,4 +1,4 @@
-.site-contact { display: none; }
+.site-contact, .site-contact-mobile { display: none; }
 
 @media (min-width: 761px) {
   .products-page > .site-contact {
@@ -71,4 +71,53 @@
   .site-contact > .call-choice { display: block !important; }
   .site-contact > .call-choice > summary { display: grid; place-items: center; min-height: 54px; color: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; list-style: none; }
   .site-contact > .call-choice > summary::-webkit-details-marker { display: none; }
+}
+
+@media (max-width: 760px) {
+  html:has(.site-contact-mobile) {
+    --site-contact-height: calc(45px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: var(--site-contact-height);
+  }
+  body:has(.site-contact-mobile) { padding-bottom: var(--site-contact-height); }
+  .site-contact:has(+ .site-contact-mobile),
+  #trang-chu:has(.site-nav.is-open) .site-contact-mobile { display: none; }
+
+  .site-contact-mobile {
+    position: fixed;
+    z-index: 8;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: #1a1b18;
+    border-block-start: 1px solid #575248;
+    color: #f8f5ed;
+    transition: transform 180ms ease;
+  }
+  .site-contact-mobile.is-hidden {
+    transform: translateY(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 180ms ease, visibility 0s linear 180ms;
+  }
+  .site-contact-mobile a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    color: inherit;
+    font-size: .875rem;
+    line-height: 1.2;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .site-contact-mobile a + a { border-inline-start: 1px solid #575248; }
+  .site-contact-mobile a:first-child { color: #dfbd87; }
+  .site-contact-mobile a:focus-visible { outline: 2px solid #dfbd87; outline-offset: -4px; }
+  .site-contact-mobile svg { flex: none; width: 17px; height: 17px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-contact-mobile, .site-contact-mobile.is-hidden { transition: none; }
+  }
 }

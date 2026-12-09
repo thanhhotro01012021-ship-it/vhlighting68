@@ -1,3 +1,5 @@
+if (document.querySelector(".site-contact")) import("./js/site-contact.js?v=20261209-quick-contact");
+
 const header = document.querySelector(".site-header");
 const menuToggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector(".site-nav");
