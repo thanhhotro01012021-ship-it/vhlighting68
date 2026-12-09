@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://vulighting.com/img/anhdaidien.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/anhdaidien.jpg" type="image/jpeg">
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="home-business-schema">
     {
       "@context": "https://schema.org",
       "@type": "Organization",
@@ -150,7 +150,7 @@
     .hero-swipe-hint { display: none; }
     .hero-details { grid-column: 1 / -1; display: flex; justify-content: center; gap: 10px; margin-top: 10px; min-width: 0; }
     .hero-detail { display: flex; flex: 0 0 calc((100% - 40px) / 5); flex-direction: column; min-width: 0; max-width: 340px; padding: 0; color: var(--cream); text-align: left; background: #28221a; border: 1px solid #847054; transition: border-color .18s ease, background-color .18s ease; }
-    .hero-detail img { width: 100%; aspect-ratio: 8 / 5; object-fit: contain; background: #100f0d; }
+    .hero-detail img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: contain; background: #100f0d; }
     .hero-product-preview { display: block; width: 100%; background: radial-gradient(ellipse at 50% 42%, #594838 0%, #30251d 55%, #18130f 100%); }
     .hero-product-preview img { padding: 6px; background: none; }
     .hero-detail span { flex: 1; width: 100%; min-block-size: calc(3lh + 20px); padding: 8px 10px; font-size: .9rem; line-height: 1.35; overflow-wrap: anywhere; }
@@ -245,7 +245,7 @@
     <link rel="stylesheet" href="style.css?v=20261209-call-icons">
     <link rel="stylesheet" href="css/site-contact.css?v=20261209-icons">
   </noscript>
-<link rel="stylesheet" href="css/vh-intro.css?v=20261209-icons"></head>
+<link rel="stylesheet" href="css/vh-intro.css?v=20261209-dimensions"><script defer src="js/quote-request.js?v=20261209-quote"></script><meta name="theme-color" content="#1a1b18"><link rel="manifest" href="/manifest.webmanifest"></head>
 <body id="trang-chu">
   <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header shared-chrome">
@@ -259,17 +259,16 @@
           <summary>Sản phẩm</summary>
           <div class="megapanel">
             <div class="wrap mega-grid">
-              <a class="mega-category" href="san-pham/?category=led-12v"><span class="category-photo"><img src="assets/v2/catalogue/day-led.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low"></span><span>Dây LED 12V</span></a>
-              <a class="mega-category" href="san-pham/?category=led-24v"><span class="category-photo"><img src="assets/v2/catalogue/day-led.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low"></span><span>Dây LED 24V</span></a>
-              <a class="mega-category" href="san-pham/?category=led-ip68"><span class="category-photo"><img src="assets/v2/catalogue/day-led.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low"></span><span>Dây LED IP68</span></a>
+              <a class="mega-category" href="san-pham/?category=led-12v,led-24v"><span class="category-photo"><img src="assets/v2/catalogue/day-led.webp?v=20261208" alt="" width="1200" height="600" loading="lazy" decoding="async" fetchpriority="low"></span><span>Dây LED 12V/24V</span></a>
+              <a class="mega-category" href="san-pham/?category=nguon-led"><span class="category-photo"><img src="assets/v2/catalogue/nguon-led.webp?v=20261208" alt="" width="1200" height="600" loading="lazy" decoding="async" fetchpriority="low"></span><span>Nguồn LED 12V/24V</span></a>
               <a class="mega-category" href="san-pham/?category=ray-nam-cham"><span class="category-photo"><img src="assets/categories/menu/card-ray-nam-cham.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQBACdASoYABgAPulqqlCpJaOiqAqpIB0JZwDImBEc6VoyrR3+7Wm7ZBsHgwTAAAD+8d8fuAUwvTga2N0vrjtA/w9sFlS8gfIEQeDmnZBNB8FhUTxTFPkVZAp6mb5Ri+bPsIrXWNdeEfwguSgwuxfX1oHdqx3PLYBf+lqWdkvrNiAAAAA=)"></span><span>Hệ ray nam châm</span></a>
-              <a class="mega-category" href="san-pham/index.html?category=nhom"><span class="category-photo"><img src="data/product-media/pdf3-p1-01-photo.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low"></span><span>Hệ nhôm định hình</span></a>
-              <a class="mega-category" href="san-pham/?category=nguon-led"><span class="category-photo"><img src="assets/v2/catalogue/nguon-led.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low"></span><span>Nguồn LED 12V/24V</span></a>
+              <a class="mega-category" href="san-pham/index.html?category=nhom"><span class="category-photo"><img src="data/product-media/pdf3-p1-01-photo.webp?v=20261208" alt="" width="103" height="57" loading="lazy" decoding="async" fetchpriority="low"></span><span>Hệ nhôm định hình</span></a>
               <a class="mega-category" href="catalogue/?group=am-tran#am-tran"><span class="category-photo"><img src="assets/categories/menu/card-den-am-tran.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBACdASoYABgAPtlQpE0oJCOot/qoARAbCWcAzf2L4NvIfg3jZMrcfLJ/wkPXpgD+83AX3Kfg36SXLppT/qIWgD+qEYeLq1/fj2k1hJghWRqwJOo1mfsxvj+i7KPbDUmqJxc3qlZFzabT2UUY9jVYQID+WO32adP8CeEJhBhy+x7u1NZZfCAAAAA=)"></span><span>Đèn âm trần Spotlight</span></a>
               <a class="mega-category" href="san-pham/?category=den-trang-tri"><span class="category-photo"><img src="assets/categories/menu/card-den-trang-tri.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwBACdASoYABgAPulsrlGpJaQiqAgBIB0JYgDE2BDaSI8aMP9V/15vcqa3lhrT2gAA/uCKfCLCdEuSrcFPDhruq4SLtdHhoOtPG9u8MJpJw5z044xYbrQOwOY2Gju/XpaceYvpp/jPRDGAL87dJ2wDIaqO+nLtYL+kYG+oMVgAg7vnP6Ms6a0ApLqwTGLR7+Wn7K47Euss+hFRUV9Am/AAAAA=)"></span><span>Đèn trang trí</span></a>
               <a class="mega-category" href="san-pham/?category=den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat"><span class="category-photo"><img src="assets/categories/menu/card-den-san-vuon.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBACdASoYABgAPulusFGpJiSiqAgBIB0JZQDIXBEc86jAdz/jtoWTUTESZdHYAAD+8cS4Wk8abSNseJWGoRgJOaBLa+od6dYbvkV91Z23/xUwl43vv02WTRWXdpRmCV70zZPgt8zCJeat18/HaA8TkpmLTLIm9K+Rvb3l1EqlfJEgcLqfXdAA)"></span><span>Đèn sân vườn và ngoại thất</span></a>
               <a class="mega-category" href="catalogue/?group=quat-tran#quat-tran"><span class="category-photo"><img src="assets/categories/menu/card-quat-tran.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASoYABgAPulmr0+pJaSiKAqpIB0JZwDHMBEc2nWLe+AhJPEh3kiUk6AA/u/HGtmNF2fMZtswFmNSUl+0VXcO99pvfHobe3xLQxFFMuREU+KbpiVvKhep2udmCJYkcx8vskPd7DtQvxfOg2HtC2wuK+i8J3JudgL4j68Ew5oAAAA=)"></span><span>Quạt trần trang trí</span></a>
               <a class="mega-category" href="san-pham/phu-kien-led.html"><span class="category-photo"><img src="assets/categories/menu/card-phu-kien.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABgAPulsrVGpJaQiqAgBIB0JZwDM0YukcLRJ5ZLsE7B8FGcwAP7xxOgBsetjMdvbyPuJYQR9ORw6vKdRHEj7IsgADoPa1krSfmR7lXq/O5xDMxHj0GfDsRUFAXQa1blDGwZhK3/IKYlHLEzoM9DW/k2YegAA)"></span><span>Phụ kiện LED</span></a>
+              <a class="mega-all" href="san-pham/">Danh mục đầy đủ <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
             </div>
           </div>
         </details>
@@ -315,23 +314,23 @@
         <p class="hero-swipe-hint">Vuốt để xem thêm <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M3 12h18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></p>
         <div class="hero-details" role="group" aria-label="Ảnh chi tiết trong cảnh" inert>
           <button class="hero-detail" type="button" data-detail="0" aria-controls="hero-image" aria-pressed="true">
-            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-track-body-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-track-body-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low" width="320" height="180"></picture>
             <span>Thanh ray nam châm</span>
           </button>
           <button class="hero-detail" type="button" data-detail="1" aria-controls="hero-image" aria-pressed="false">
-            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-diffuser-owner-card.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-diffuser-owner-card.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low" width="520" height="520"></picture>
             <span>Tán quang</span>
           </button>
           <button class="hero-detail" type="button" data-detail="2" aria-controls="hero-image" aria-pressed="false">
-            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-focus-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-focus-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low" width="320" height="180"></picture>
             <span>Tiêu điểm</span>
           </button>
           <button class="hero-detail" type="button" data-detail="3" aria-controls="hero-image" aria-pressed="false">
-            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-fold-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-fold-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low" width="320" height="180"></picture>
             <span>Tiêu điểm gập</span>
           </button>
           <button class="hero-detail" type="button" data-detail="4" aria-controls="hero-image" aria-pressed="false">
-            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-spot-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>
+            <picture class="hero-product-preview"><img src="assets/v2/hero/six-slides/01-spot-studio.webp?v=20261208" alt="" loading="lazy" decoding="async" fetchpriority="low" width="320" height="180"></picture>
             <span>Rọi tròn</span>
           </button>
         </div>
@@ -348,22 +347,17 @@
     <nav id="san-pham" class="priority home-priority" aria-labelledby="home-priority-title">
       <div class="wrap"><h2 id="home-priority-title">Danh mục sản phẩm</h2></div>
       <div class="wrap priority-grid">
-        <a href="san-pham/?category=led-12v"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-day-led.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Dây LED 12V</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="san-pham/?category=led-24v"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-day-led.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Dây LED 24V</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="san-pham/?category=led-ip68"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-day-led.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Dây LED IP68</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="san-pham/?category=ray-nam-cham"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-ray-nam-cham.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Hệ ray nam châm</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="san-pham/index.html?category=nhom"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-led-thanh-nhom.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Hệ nhôm định hình</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="san-pham/?category=nguon-led"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-nguon-led.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Nguồn LED 12V/24V</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="catalogue/?group=am-tran#am-tran"><span class="category-photo"><img src="assets/categories/menu/card-den-am-tran.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBACdASoYABgAPtlQpE0oJCOot/qoARAbCWcAzf2L4NvIfg3jZMrcfLJ/wkPXpgD+83AX3Kfg36SXLppT/qIWgD+qEYeLq1/fj2k1hJghWRqwJOo1mfsxvj+i7KPbDUmqJxc3qlZFzabT2UUY9jVYQID+WO32adP8CeEJhBhy+x7u1NZZfCAAAAA=)"></span><span>Đèn âm trần Spotlight</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="san-pham/?category=den-trang-tri"><span class="category-photo"><img src="assets/categories/menu/card-den-trang-tri.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwBACdASoYABgAPulsrlGpJaQiqAgBIB0JYgDE2BDaSI8aMP9V/15vcqa3lhrT2gAA/uCKfCLCdEuSrcFPDhruq4SLtdHhoOtPG9u8MJpJw5z044xYbrQOwOY2Gju/XpaceYvpp/jPRDGAL87dJ2wDIaqO+nLtYL+kYG+oMVgAg7vnP6Ms6a0ApLqwTGLR7+Wn7K47Euss+hFRUV9Am/AAAAA=)"></span><span>Đèn trang trí</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="san-pham/?category=den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-den-san-vuon.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Đèn sân vườn và ngoại thất</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="catalogue/?group=quat-tran#quat-tran"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-quat-tran.jpg?v=20261208" alt="" loading="lazy" decoding="async"></span><span>Quạt trần trang trí</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
-        <a href="san-pham/phu-kien-led.html"><span class="category-photo"><img src="assets/categories/menu/card-phu-kien.webp?v=20261208" alt="" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" style="background:center / cover no-repeat url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABgAPulsrVGpJaQiqAgBIB0JZwDM0YukcLRJ5ZLsE7B8FGcwAP7xxOgBsetjMdvbyPuJYQR9ORw6vKdRHEj7IsgADoPa1krSfmR7lXq/O5xDMxHj0GfDsRUFAXQa1blDGwZhK3/IKYlHLEzoM9DW/k2YegAA)"></span><span>Phụ kiện LED</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
+        <a href="san-pham/?category=led-12v,led-24v"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-day-led.jpg?v=20261208" alt="" loading="lazy" decoding="async" width="1200" height="800"></span><span>Dây LED 12V/24V</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
+        <a href="san-pham/?category=nguon-led"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-nguon-led.jpg?v=20261208" alt="" loading="lazy" decoding="async" width="1200" height="800"></span><span>Nguồn LED 12V/24V</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
+        <a href="san-pham/?category=ray-nam-cham"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-ray-nam-cham.jpg?v=20261208" alt="" loading="lazy" decoding="async" width="1200" height="800"></span><span>Hệ ray nam châm</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
+        <a href="san-pham/?category=nhom"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-led-thanh-nhom.jpg?v=20261208" alt="" loading="lazy" decoding="async" width="1200" height="800"></span><span>Hệ nhôm định hình</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
+        <a href="san-pham/?category=den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-den-san-vuon.jpg?v=20261208" alt="" loading="lazy" decoding="async" width="1200" height="800"></span><span>Đèn sân vườn</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
+        <a href="catalogue/?group=quat-tran#quat-tran"><span class="category-photo"><img fetchpriority="low" src="assets/categories/card-quat-tran.jpg?v=20261208" alt="" loading="lazy" decoding="async" width="1200" height="800"></span><span>Quạt trần</span><span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
       </div>
       <div class="wrap priority-all"><a class="link" href="san-pham/">Danh mục đầy đủ <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
     </nav>
 
-<section class="section wrap vh-intro" aria-labelledby="vh-intro-title"><p class="eyebrow">Về VH LIGHTING</p><h2 id="vh-intro-title">Sản phẩm chiếu sáng cho không gian của bạn</h2><p>VH LIGHTING cung cấp dây LED, nhôm định hình, đèn ngoại thất và hệ ray nam châm cùng phụ kiện cho từng nhu cầu chiếu sáng.</p><div class="vh-intro-grid"><article><img src="assets/categories/card-led-thanh-nhom.jpg?v=20261208" alt="Hệ nhôm định hình cho dây LED" loading="lazy"><h3>LED thanh nhôm</h3><p>Kết hợp dây LED và nhôm định hình cho ánh sáng tuyến tính ở tủ, trần và nội thất.</p><a href="san-pham/?category=nhom">Xem hệ nhôm <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a> · <a href="san-pham/?category=led-12v,led-24v">Xem dây LED <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></article><article><img src="assets/categories/card-den-san-vuon.jpg?v=20261208" alt="Đèn ngoại thất và sân vườn" loading="lazy"><h3>Đèn ngoại thất / sân vườn</h3><p>Chọn đèn cho lối đi, cây xanh, mặt tiền và các khu vực ngoài trời.</p><a href="san-pham/?category=den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat">Xem đèn ngoại thất <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></article><article><img src="assets/categories/card-ray-nam-cham.jpg?v=20261208" alt="Sản phẩm hệ ray nam châm" loading="lazy"><h3>Hệ ray nam châm</h3><p>Ray, đèn và nguồn đi cùng để bố trí ánh sáng cho nhà ở và không gian trưng bày.</p><a href="san-pham/?category=ray-nam-cham">Xem hệ ray <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></article></div><p>Thêm lựa chọn: nguồn LED · đèn âm trần · đèn trang trí · quạt trần · phụ kiện.</p><p>Đang chọn sản phẩm cho nhà phố, biệt thự, showroom, khách sạn hoặc sân vườn? Gửi ảnh hoặc mặt bằng để VH LIGHTING tư vấn.</p><a class="vh-intro-contact" href="https://zalo.me/0877933362">Tư vấn qua Zalo <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></section>
+<section class="section wrap vh-intro" aria-labelledby="vh-intro-title"><p class="eyebrow">Về VH LIGHTING</p><h2 id="vh-intro-title">Sản phẩm chiếu sáng cho không gian của bạn</h2><p>VH LIGHTING cung cấp dây LED, nhôm định hình, đèn ngoại thất và hệ ray nam châm cùng phụ kiện cho từng nhu cầu chiếu sáng.</p><div class="vh-intro-grid"><article><img src="assets/categories/card-led-thanh-nhom.jpg?v=20261208" alt="Hệ nhôm định hình cho dây LED" loading="lazy" width="1200" height="800"><h3>LED thanh nhôm</h3><p>Kết hợp dây LED và nhôm định hình cho ánh sáng tuyến tính ở tủ, trần và nội thất.</p><a href="san-pham/?category=nhom">Xem hệ nhôm <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a> · <a href="san-pham/?category=led-12v,led-24v">Xem dây LED <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></article><article><img src="assets/categories/card-den-san-vuon.jpg?v=20261208" alt="Đèn ngoại thất và sân vườn" loading="lazy" width="1200" height="800"><h3>Đèn ngoại thất / sân vườn</h3><p>Chọn đèn cho lối đi, cây xanh, mặt tiền và các khu vực ngoài trời.</p><a href="san-pham/?category=den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat">Xem đèn ngoại thất <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></article><article><img src="assets/categories/card-ray-nam-cham.jpg?v=20261208" alt="Sản phẩm hệ ray nam châm" loading="lazy" width="1200" height="800"><h3>Hệ ray nam châm</h3><p>Ray, đèn và nguồn đi cùng để bố trí ánh sáng cho nhà ở và không gian trưng bày.</p><a href="san-pham/?category=ray-nam-cham">Xem hệ ray <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></article></div><p>Thêm lựa chọn: nguồn LED · đèn âm trần · đèn trang trí · quạt trần · phụ kiện.</p><p>Đang chọn sản phẩm cho nhà phố, biệt thự, showroom, khách sạn hoặc sân vườn? Gửi ảnh hoặc mặt bằng để VH LIGHTING tư vấn.</p><a class="vh-intro-contact" href="https://zalo.me/0877933362">Tư vấn qua Zalo <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></section>
 
 <section class="vh-projects" aria-labelledby="vh-projects-title"><div class="wrap"><p class="eyebrow">Không gian &amp; công trình</p><h2 id="vh-projects-title">Ánh sáng cho từng công trình</h2><p>Quan tâm đến các công trình VH LIGHTING đã cung cấp? Nhắn Zalo để trao đổi và xem hình ảnh công trình phù hợp với nhu cầu của bạn.</p><ul class="vh-project-types"><li><svg class="vh-project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg>Nhà phố</li><li><svg class="vh-project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12Z"/></svg>Biệt thự</li><li><svg class="vh-project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M9.33 4v16M14.67 4v16M4 9.33h16M4 14.67h16"/></svg>Showroom</li><li><svg class="vh-project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>Sân vườn</li></ul><a class="vh-project-link" href="https://zalo.me/0877933362">Nhắn Zalo xem công trình <svg class="vh-project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div></section>
 
@@ -389,7 +383,7 @@
         </div>
         <div class="grid room-grid">
           <article class="tile">
-            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/07-phong-khach.jpg?v=20261208" alt="Ba vùng sáng rọi lên tường phòng khách phía trên sofa" loading="lazy" decoding="async"></div>
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/07-phong-khach.jpg?v=20261208" alt="Ba vùng sáng rọi lên tường phòng khách phía trên sofa" loading="lazy" decoding="async" width="1200" height="675"></div>
             <div class="tile-info">
               <h3>Phòng khách</h3>
               <p>Kết hợp ánh sáng chung với đèn rọi vào tranh hoặc mảng tường.</p>
@@ -397,7 +391,7 @@
             </div>
           </article>
           <article class="tile">
-            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/08-phong-ngu.jpg?v=20261208" alt="Đèn hắt trên đầu giường gỗ và điểm sáng đọc sách hai bên" loading="lazy" decoding="async"></div>
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/08-phong-ngu.jpg?v=20261208" alt="Đèn hắt trên đầu giường gỗ và điểm sáng đọc sách hai bên" loading="lazy" decoding="async" width="1200" height="675"></div>
             <div class="tile-info">
               <h3>Phòng ngủ</h3>
               <p>Dùng ánh sáng gián tiếp quanh đầu giường và đèn đọc sách riêng.</p>
@@ -405,7 +399,7 @@
             </div>
           </article>
           <article class="tile">
-            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/09-phong-bep.jpg?v=20261208" alt="Đèn thả trên đảo bếp đá và đèn LED hắt dưới tủ" loading="lazy" decoding="async"></div>
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/09-phong-bep.jpg?v=20261208" alt="Đèn thả trên đảo bếp đá và đèn LED hắt dưới tủ" loading="lazy" decoding="async" width="1200" height="675"></div>
             <div class="tile-info">
               <h3>Phòng bếp</h3>
               <p>Bổ sung đèn dưới tủ trên để mặt bàn sáng khi sơ chế.</p>
@@ -413,7 +407,7 @@
             </div>
           </article>
           <article class="tile">
-            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/13-khong-gian-trung-bay.jpg?v=20261208" alt="Showroom chiếu sáng với ray đèn đen và mẫu đèn dọc hai bên tường" loading="lazy" decoding="async"></div>
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/13-khong-gian-trung-bay.jpg?v=20261208" alt="Showroom chiếu sáng với ray đèn đen và mẫu đèn dọc hai bên tường" loading="lazy" decoding="async" width="1200" height="614"></div>
             <div class="tile-info">
               <h3>Showroom</h3>
               <p>Hướng đèn rọi vào từng cụm trưng bày và chừa ánh sáng nền cho lối đi.</p>
@@ -435,7 +429,7 @@
         </div>
         <div class="grid">
           <article class="tile">
-            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/10-nha-pho.jpg?v=20261208" alt="Nhà phố ba tầng với ánh sáng hắt trên mặt đứng, ban công và lối vào" loading="lazy" decoding="async"></div>
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/10-nha-pho.jpg?v=20261208" alt="Nhà phố ba tầng với ánh sáng hắt trên mặt đứng, ban công và lối vào" loading="lazy" decoding="async" width="1200" height="800"></div>
             <div class="tile-info">
               <h3>Nhà phố</h3>
               <p>Phối đèn quanh cửa, bậc thềm và các mảng đứng của mặt tiền.</p>
@@ -443,7 +437,7 @@
             </div>
           </article>
           <article class="tile">
-            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/11-biet-thu.jpg?v=20261208" alt="Biệt thự nhiệt đới có đèn dưới mái và ánh sáng phản chiếu trên mặt hồ" loading="lazy" decoding="async"></div>
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/11-biet-thu.jpg?v=20261208" alt="Biệt thự nhiệt đới có đèn dưới mái và ánh sáng phản chiếu trên mặt hồ" loading="lazy" decoding="async" width="1200" height="600"></div>
             <div class="tile-info">
               <h3>Biệt thự</h3>
               <p>Chiếu hắt vào vật liệu mặt đứng và bố trí ánh sáng riêng cho lối vào.</p>
@@ -451,7 +445,7 @@
             </div>
           </article>
           <article class="tile">
-            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/12-san-vuon.jpg?v=20261208" alt="Đèn cắm cỏ rọi lên dương xỉ và thân cây cạnh lối lát đá" loading="lazy" decoding="async"></div>
+            <div class="tile-media"><img fetchpriority="low" src="assets/hero/home/12-san-vuon.jpg?v=20261208" alt="Đèn cắm cỏ rọi lên dương xỉ và thân cây cạnh lối lát đá" loading="lazy" decoding="async" width="1200" height="675"></div>
             <div class="tile-info">
               <h3>Sân vườn</h3>
               <p>Dùng đèn cắm cỏ để rọi cây và đèn tầm thấp để thấy rõ lối đi.</p>
@@ -476,14 +470,15 @@
           <p>Ghi thêm mã hàng hoặc số lượng nếu đã biết. Bạn có thể đính kèm ảnh, mặt bằng và danh sách vật tư trong Zalo.</p>
           <div class="actions" id="lien-he"><a class="button button-dark" href="https://zalo.me/0877933362">Chat Zalo <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a><a class="link" href="tel:0877933362">Gọi 0877 933 362</a> <a class="link" href="tel:0877988862">Gọi 0877 988 862</a><a class="link" href="https://www.facebook.com/messages/t/100004114682731" target="_blank" rel="noopener">Messenger <svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
         </div>
-        <form class="quote-form" aria-labelledby="quote-title">
+        <form class="quote-form" aria-labelledby="quote-title" novalidate>
           <fieldset disabled>
             <div class="form-pair">
               <label>Tên khách hàng<input id="name" type="text" autocomplete="name" required></label>
-              <label>Số điện thoại<input id="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9.\s\-]{8,20}" title="Nhập số điện thoại từ 8 đến 20 ký tự, có thể gồm dấu +, khoảng trắng hoặc dấu gạch ngang." required></label>
+              <label>Số điện thoại<input id="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="quote-status" required></label>
             </div>
             <label>Nhu cầu
               <select id="need">
+                <option>Nhà phố</option><option>Biệt thự</option><option>Showroom</option><option>Sân vườn</option><option>Khác</option>
                 <option>Nhận catalogue</option>
                 <optgroup label="Hỏi mẫu và báo giá"><option>LED 12V</option><option>LED 24V</option><option>LED IP68</option><option>LED 220V</option><option>LED Neon</option><option>Ray nam châm</option><option>Nhôm</option><option>Phụ kiện nhôm</option><option>Đèn trang trí</option></optgroup>
                 <optgroup label="Tư vấn và hợp tác">
@@ -495,8 +490,8 @@
               </select>
             </label>
             <label>Ghi chú (không bắt buộc)<textarea id="note" rows="3"></textarea></label>
-            <button class="button button-dark" type="submit">Mở Zalo để gửi yêu cầu <span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></button>
-            <p class="form-help" id="quote-status" role="status">Bạn xác nhận gửi yêu cầu trong Zalo.</p>
+            <button class="button button-dark" type="submit">Soạn email xin báo giá <span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></button>
+            <p class="form-help" id="quote-status" role="status">Bạn kiểm tra và gửi yêu cầu trong ứng dụng email.</p>
             <label id="quote-preview" hidden>Nội dung yêu cầu (có thể sao chép để gửi)<textarea id="quote-message" rows="6" readonly></textarea></label>
           </fieldset>
         </form>
@@ -514,7 +509,7 @@
           <a class="button button-dark" href="dai-ly/">Trao đổi hợp tác <span aria-hidden="true"><svg class="vh-inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#b18b56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>
         </div>
         <figure>
-          <div class="split-media"><img fetchpriority="low" src="assets/partnership/dealer-banner.jpg?v=20261208" alt="Quầy trưng bày mẫu đèn với các vùng sáng rọi trên bàn và tường" loading="lazy" decoding="async"></div>
+          <div class="split-media"><img fetchpriority="low" src="assets/partnership/dealer-banner.jpg?v=20261208" alt="Quầy trưng bày mẫu đèn với các vùng sáng rọi trên bàn và tường" loading="lazy" decoding="async" width="1440" height="720"></div>
 
         </figure>
       </div>
@@ -531,6 +526,22 @@
       </div>
     </section>
 
+  <section class="section wrap" id="lien-he-cua-hang" aria-labelledby="home-contact-title">
+    <h2 id="home-contact-title">Liên hệ</h2>
+    <div class="actions">
+      <a class="button button-dark" href="https://zalo.me/0877933362">Zalo</a>
+      <a class="link" href="tel:0877933362">Gọi 0877 933 362</a>
+      <a class="link" href="tel:0877988862">Gọi 0877 988 862</a>
+      <a class="link" href="mailto:vatvuhoanglighting@gmail.com">Email</a>
+      <a class="link" href="https://www.facebook.com/100004114682731" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <dl id="store-details" hidden>
+      <div hidden><dt><strong>Địa chỉ cửa hàng</strong></dt><dd></dd></div>
+      <div hidden><dt><strong>Giờ làm việc</strong></dt><dd></dd></div>
+      <div hidden><dt><strong>Bản đồ</strong></dt><dd></dd></div>
+      <div hidden><dt><strong>Chính sách bảo hành</strong></dt><dd></dd></div>
+    </dl>
+  </section>
 </main>
 
   <footer class="foot dark shared-chrome">
@@ -587,7 +598,7 @@
           document.head.append(link);
         }
         const script = document.createElement("script");
-        script.src = "script.js?v=20261209-image-alt";
+        script.src = "script.js?v=20261209-quote";
         document.head.append(script);
       }
 

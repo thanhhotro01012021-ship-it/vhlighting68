@@ -6,3 +6,11 @@
 .category-shared-photo { margin: 0 0 24px; max-width: 440px; }
 .category-shared-photo img { display: block; width: 100%; height: auto; }
 .category-shared-photo figcaption { margin-top: 8px; color: var(--muted); }
+
+.category-quote { margin: 48px auto; width: min(720px, calc(100% - 40px)); padding: clamp(18px, 4vw, 36px); background: #ebe5d8; }
+.category-quote h2 { margin-top: 0; }
+.category-quote .quote-form:not(.is-enabled) { display: none; }
+.category-quote fieldset { display: grid; min-width: 0; gap: 14px; border: 0; padding: 0; margin: 0; }
+.category-quote label:not([hidden]) { display: grid; gap: 4px; font-weight: 600; }
+.category-quote button { justify-self: start; font: inherit; cursor: pointer; }
+.category-quote #quote-status { margin: 0; }

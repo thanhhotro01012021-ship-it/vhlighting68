@@ -753,7 +753,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         preview.classList.toggle('is-low-resolution', lowResolution);
         $('gallery-caption').textContent = current.label + (lowResolution ? ' · Ảnh nguồn độ phân giải thấp' : '');
       }
-      image.onload = updateZoom;
+      image.onload = () => {
+        const { naturalWidth, naturalHeight } = image;
+        if (naturalWidth && naturalHeight) {
+          image.width = naturalWidth;
+          image.height = naturalHeight;
+        }
+        updateZoom();
+      };
       image.onerror = () => {
         zoom.hidden = true;
         $('gallery-caption').textContent = current.label + ' · Chưa tải được ảnh';
@@ -778,8 +785,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         if (zoom.hidden) return;
         const media = responsiveMedia[current.path];
         const zoomPath = current.zoomSrc || media?.zoomSrc;
-        $('zoom-image').src = zoomPath ? asset(zoomPath) : image.currentSrc;
-        $('zoom-image').alt = image.alt;
+        const zoomImage = new Image(image.width, image.height);
+        zoomImage.id = 'zoom-image';
+        zoomImage.alt = image.alt;
+        zoomImage.onload = () => {
+          zoomImage.width = zoomImage.naturalWidth;
+          zoomImage.height = zoomImage.naturalHeight;
+        };
+        zoomImage.src = zoomPath ? asset(zoomPath) : image.currentSrc;
+        $('zoom-image')?.remove();
+        imageDialog.append(zoomImage);
         dialogOpener = zoom;
         imageDialog.showModal();
       };

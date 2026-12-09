@@ -126,6 +126,7 @@ async function loadHeroPicture(scene, priority = "auto") {
   const picture = document.createElement("picture");
   const image = new Image();
   image.alt = scene.sceneAlt || scene.alt;
+  if (scene.desktopSize) [image.width, image.height] = scene.desktopSize;
   image.fetchPriority = priority;
   image.decoding = "async";
   let source;
@@ -134,6 +135,10 @@ async function loadHeroPicture(scene, priority = "auto") {
     source.media = "(max-width: 760px)";
     source.sizes = "100vw";
     source.srcset = heroSrcset(scene, "mobile", 480);
+    if (scene.mobileSize) {
+      source.setAttribute("width", scene.mobileSize[0]);
+      source.setAttribute("height", scene.mobileSize[1]);
+    }
     picture.append(source);
   }
   picture.append(image);
@@ -218,6 +223,7 @@ function renderHeroDetails(details) {
     image.alt = detail.cardAlt || "";
     image.decoding = "async";
     image.loading = "lazy";
+    if (detail.imageSize) [image.width, image.height] = detail.imageSize;
     image.src = detail.image;
     image.addEventListener("error", () => { image.style.visibility = "hidden"; }, { once: true });
     const label = document.createElement("span");
@@ -377,7 +383,7 @@ new IntersectionObserver(([entry]) => {
 
 async function initHero() {
   try {
-    const response = await fetch("data/hero-slides.json?v=20261209-image-alt", { signal: AbortSignal.timeout(4000) });
+    const response = await fetch("data/hero-slides.json?v=20261209-dimensions", { signal: AbortSignal.timeout(4000) });
     if (!response.ok) return;
     slides = readHeroSlides(await response.json());
     if (!slides.length) return;
@@ -411,61 +417,6 @@ document.querySelectorAll("img:not(.heroimage img, .hero-detail img)").forEach(i
   };
   image.addEventListener("error", handleImageError);
   if (image.complete && !image.naturalWidth) handleImageError();
-});
-
-const quoteForm = document.querySelector(".quote-form");
-const quoteNeed = document.getElementById("need");
-const quoteStatus = document.getElementById("quote-status");
-const quoteName = document.getElementById("name");
-const quotePhone = document.getElementById("phone");
-const quoteNote = document.getElementById("note");
-
-quoteForm.querySelector("fieldset").disabled = false;
-quoteForm.classList.add("is-enabled");
-
-document.querySelectorAll("[data-need]").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    quoteNeed.value = link.dataset.need;
-    event.preventDefault();
-    quoteName.focus();
-  });
-});
-
-[quoteName, quotePhone].forEach((field) => {
-  field.addEventListener("input", () => field.setCustomValidity(""));
-});
-
-quoteForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const name = quoteName.value.trim();
-  const phone = quotePhone.value.trim();
-  quoteName.setCustomValidity(name ? "" : "Vui lòng nhập tên của bạn.");
-  quotePhone.setCustomValidity(phone ? "" : "Vui lòng nhập số điện thoại.");
-  if (!quoteForm.reportValidity()) return;
-
-  const message = [
-    "Xin chào VH LIGHTING, tôi cần hỗ trợ:",
-    `- Nhu cầu: ${quoteNeed.value}`,
-    `- Tên: ${name}`,
-    `- SĐT: ${phone}`,
-  ];
-  const note = quoteNote.value.trim();
-  if (note) message.push(`- Ghi chú: ${note}`);
-
-  const text = message.join("\n");
-  document.getElementById("quote-message").value = text;
-  document.getElementById("quote-preview").hidden = false;
-  let copy;
-  try {
-    copy = navigator.clipboard?.writeText(text).then(() => true, () => false);
-  } catch {
-    copy = false;
-  }
-  window.open(`https://zalo.me/0877933362?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-  quoteStatus.textContent = await copy
-    ? "Đã sao chép nội dung. Nếu Zalo chưa điền sẵn, hãy dán vào cuộc trò chuyện rồi gửi."
-    : "Sao chép nội dung bên dưới và dán vào Zalo để gửi yêu cầu. Nếu Zalo chưa mở, dùng nút Chat Zalo.";
 });
 
 const homeProductQuery = document.getElementById('home-product-query');
