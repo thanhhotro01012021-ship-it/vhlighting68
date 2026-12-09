@@ -5,5 +5,5 @@
 <path d="M202 145 L251 188 H241 L202 154 Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/>
 <g stroke="#817767" stroke-width="1.25" fill="none"><path d="M145 75H185M145 200H185M157 75V200M153 79L161 71M153 204L161 196M190 205V229M315 205V229M190 222H315M186 226L194 218M311 226L319 218M211 101L291 178M207 101L215 101M291 174L291 182"/></g>
 <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700"><text x="146" y="145" text-anchor="end">15.5</text><text x="245" y="135" text-anchor="middle">10.5</text><text x="252" y="240" text-anchor="middle">15.5</text></g><text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
-  <text x="466" y="239" text-anchor="middle" fill="#9a7a4a" opacity="0.22" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2" pointer-events="none">VH</text>
+  <text x="245" y="110" text-anchor="middle" fill="#9a7a4a" opacity="0.55" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1" pointer-events="none">VH</text>
 </svg>

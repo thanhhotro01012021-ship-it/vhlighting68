@@ -26,5 +26,5 @@
     <text x="268" y="159" text-anchor="middle">10.1</text>
   </g>
   <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
-  <text x="466" y="239" text-anchor="middle" fill="#9a7a4a" opacity="0.22" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2" pointer-events="none">VH</text>
+  <text x="246" y="141" text-anchor="middle" fill="#9a7a4a" opacity="0.55" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1" pointer-events="none">VH</text>
 </svg>

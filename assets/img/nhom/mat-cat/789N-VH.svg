@@ -4,5 +4,5 @@
 <path d="M199 70H210V187H310V70H321V201H199Z" fill="#e4ded2" stroke="#272722" stroke-width="2" stroke-linejoin="round"/><path d="M205 70H315V81H309V103H301V81H219V103H211V81H205Z" fill="#be8a4c" stroke="#684728" stroke-width="1.5" stroke-linejoin="round"/>
 <g stroke="#817767" stroke-width="1.25" fill="none"><path d="M161 70H195M161 201H195M173 70V201M169 74L177 66M169 205L177 197M199 205V229M321 205V229M199 222H321M195 226L203 218M317 226L325 218M210 166V182M310 166V182M210 175H310M206 179L214 171M306 179L314 171"/></g>
 <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700"><text x="162" y="145" text-anchor="end">9</text><text x="260" y="160" text-anchor="middle">6</text><text x="260" y="240" text-anchor="middle">7.8</text></g><text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
-  <text x="466" y="239" text-anchor="middle" fill="#9a7a4a" opacity="0.22" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2" pointer-events="none">VH</text>
+  <text x="260" y="141" text-anchor="middle" fill="#9a7a4a" opacity="0.55" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1" pointer-events="none">VH</text>
 </svg>
