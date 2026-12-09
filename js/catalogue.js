@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const arrowIcon = "<svg class=\"vh-inline-icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#b18b56\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none\"><path d=\"M5 19 19 5M7 5h12v12\"/></svg>";
   const cards = [...document.querySelectorAll('.catalogue-card')];
   const search = document.querySelector('#catalogue-search');
   const group = document.querySelector('#catalogue-group');

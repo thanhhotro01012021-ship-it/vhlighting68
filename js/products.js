@@ -169,8 +169,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     if (slug) url.search = '?category=' + slug;
     return url.href;
   };
+  const arrowIcon = "<svg class=\"vh-inline-icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#b18b56\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none\"><path d=\"M5 19 19 5M7 5h12v12\"/></svg>";
+  const backIcon = "<svg class=\"vh-inline-icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#b18b56\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none\"><path d=\"M21 12H3M9 6l-6 6 6 6\"/></svg>";
   const plasterUrl = asset('san-pham/nhom-phao-thach-cao.html');
-  const categoryLink = (slug, name) => '<a href="' + escape(slug === PLASTER ? plasterUrl : categoryUrl(slug)) + '">' + escape(name) + '</a>';
+  const categoryLink = (slug, name) => '<a href="' + escape(slug === PLASTER ? plasterUrl : categoryUrl(slug)) + '">' + escape(name) + (slug === '' ? ' ' + arrowIcon : '') + '</a>';
 
   function initCatalogueMenu() {
     const menu = $('catalogue-menu');
@@ -179,7 +181,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     menu.innerHTML = priorityGroups.map(([slug, name], index) => {
       const main = '<a class="catalogue-category" href="' + escape(categoryUrl(slug)) + '"><span class="category-photo"><img src="' + escape(asset('assets/categories/card-' + images[index] + '.jpg')) + '" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><span>' + escape(name) + '</span></a>';
       return '<section>' + main + '</section>';
-    }).join('') + '<section class="catalogue-all">' + categoryLink('', 'Danh mục đầy đủ ↗') + '</section>';
+    }).join('') + '<section class="catalogue-all">' + categoryLink('', 'Danh mục đầy đủ') + '</section>';
     const details = menu.closest('details');
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && details.open && !document.querySelector('dialog[open]')) {
@@ -279,7 +281,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       + '</p>' + (showCode ? '<p class="product-code">' + escape(known(code) ? 'Mã: ' + code : 'Mã đang cập nhật') + '</p>' : '')
       + '<h3><a href="' + url + '">' + escape(name)
       + '</a></h3>' + (info.length ? '<p class="spec-preview">' + escape(info.join(' · ')) + '</p>' : '')
-      + '<a class="card-link" href="' + url + '" aria-label="Xem chi tiết ' + escape(name) + '">Xem chi tiết ↗</a></div></article>';
+      + '<a class="card-link" href="' + url + '" aria-label="Xem chi tiết ' + escape(name) + '">Xem chi tiết ' + arrowIcon + '</a></div></article>';
   }
 
   function featuredItems(group, category = group.category) {
@@ -301,7 +303,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
 
   function ledSupplyLink(group) {
     return group.id === 'led-va-nguon' && !products.some(p => p.category === LED_SUPPLIES)
-      ? '<a class="featured-group-link" href="' + asset('nguon-led/') + '">Xem nguồn LED 12V/24V tham khảo ↗</a>' : '';
+      ? '<a class="featured-group-link" href="' + asset('nguon-led/') + '">Xem nguồn LED 12V/24V tham khảo ' + arrowIcon + '</a>' : '';
   }
 
   function renderFeatured(category) {
@@ -468,7 +470,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         const count = matches.filter(item => item.product === product).length;
         return '<div class="search-family"><div><h3>' + escape(product.name) + '</h3><p>'
           + count + ' lựa chọn phù hợp / ' + variants(product).length + ' lựa chọn trong dòng</p></div>'
-          + '<a href="' + escape(url.href) + '">Xem cả dòng ↗</a></div>';
+          + '<a href="' + escape(url.href) + '">Xem cả dòng ' + arrowIcon + '</a></div>';
       }).join('');
       $('product-grid').classList.toggle('search-results', !!query);
       renderFeatured(!query && !hasFilters ? group : '');
@@ -647,7 +649,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     content.innerHTML = '<div class="product-detail-grid">'
       + '<header class="detail-heading"><p class="eyebrow" id="detail-group">' + escape(groupLabel(product)) + '</p><h1 id="detail-name">'
       + escape(product.name) + '</h1><div class="code-row"><p class="product-code" id="detail-code"></p>'
-      + '<button class="button" type="button" id="request-quote">Hỏi giá qua Zalo ↗</button></div>'
+      + '<button class="button" type="button" id="request-quote">Hỏi giá qua Zalo ' + arrowIcon + '</button></div>'
       + (options ? '<label class="variant-select" for="variant">'
         + (isAluminum(product) ? 'Chọn phiên bản' : 'Chọn công suất / phiên bản')
         + '<select id="variant">' + options + '</select></label>' : '')
@@ -655,11 +657,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       + '<div class="detail-info"><div id="technical-summary"></div></div></div>'
       + '<section class="detail-section" id="printed-specs"><h2>Thông số từ catalogue</h2><ul class="source-lines" id="source-lines"></ul></section>'
       + '<section class="detail-section" id="catalogue"><h2>Catalogue</h2>'
-      + '<a href="https://zalo.me/0877933362" target="_blank" rel="noopener noreferrer" class="button outline" id="request-catalogue">Xin catalogue qua Zalo ↗</a></section>'
+      + '<a href="https://zalo.me/0877933362" target="_blank" rel="noopener noreferrer" class="button outline" id="request-catalogue">Xin catalogue qua Zalo ' + arrowIcon + '</a></section>'
       + (related.length ? '<section class="detail-section"><h2>Sản phẩm cùng nhóm</h2><div class="product-grid related-grid">'
           + related.map(p => card(p)).join('') + '</div></section>' : '')
-      + (isAluminum(product) ? '<a class="product-back" href="' + escape(categoryUrl('nhom')) + '">← Xem tất cả thanh nhôm</a>'
-        : '<a class="product-back" href="./">← Xem tất cả sản phẩm</a>');
+      + (isAluminum(product) ? '<a class="product-back" href="' + escape(categoryUrl('nhom')) + '">' + backIcon + ' Xem tất cả thanh nhôm</a>'
+        : '<a class="product-back" href="./">' + backIcon + ' Xem tất cả sản phẩm</a>');
 
     let selected = allVersions.find(v => v.id === params.get('variant'))
       || allVersions.find(v => v.id === requested)
@@ -717,7 +719,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         return;
       }
       $('gallery').innerHTML = '<div class="gallery-main">'
-        + '<img id="gallery-image" loading="lazy" alt=""><button type="button" id="gallery-zoom" hidden>Phóng ảnh ↗</button></div>'
+        + '<img id="gallery-image" loading="lazy" alt=""><button type="button" id="gallery-zoom" hidden>Phóng ảnh ' + arrowIcon + '</button></div>'
         + '<p class="gallery-caption" id="gallery-caption" role="status"></p>'
         + (entries.length > 1 ? '<div class="gallery-thumbs" role="group" aria-label="Chọn ảnh album">' + entries.map(({ path, label }, i) =>
           '<button type="button" data-image="' + i + '" aria-pressed="false">' + productImage(path, 66, 55)
@@ -782,7 +784,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       $('detail-group').textContent = groupLabel(product, selected) || '';
       $('breadcrumb-name').textContent = known(code) ? code : product.name;
       $('detail-code').textContent = known(code) ? 'Mã sản phẩm: ' + code : 'Mã sản phẩm đang cập nhật';
-      $('request-quote').textContent = known(code) ? 'Hỏi giá qua Zalo ↗' : 'Hỏi mẫu qua Zalo ↗';
+      $('request-quote').textContent = known(code) ? 'Hỏi giá qua Zalo ' : 'Hỏi mẫu qua Zalo ';
+      $('request-quote').insertAdjacentHTML('beforeend', arrowIcon);
       $('quote-title').textContent = known(code) ? 'Nhận báo giá sản phẩm' : 'Hỏi mẫu sản phẩm';
       const specs = selected.specifications || {};
       const rows = specRows(product, selected).filter(([, value]) => known(value));
