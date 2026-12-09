@@ -28,7 +28,7 @@
     text-decoration: none;
   }
   .products-page > .site-contact a + a { border-block-start: 1px solid #575248; }
-  #trang-chu .site-contact a + a { border-inline-start: 1px solid #575248; }
+  #trang-chu .site-contact > :not(:first-child) { border-inline-start: 1px solid #575248; }
   :is(#trang-chu, .products-page) .site-contact a:first-child { color: #dfbd87; }
   :is(#trang-chu, .products-page) .site-contact a:is(:hover, :focus-visible) { background: #393127; }
 }
@@ -62,7 +62,13 @@
     font-weight: 600;
     text-decoration: none;
   }
-  .site-contact a + a { border-inline-start: 1px solid #575248; }
+  .site-contact > :not(:first-child) { border-inline-start: 1px solid #575248; }
   .site-contact a:first-child { color: #dfbd87; }
   .site-contact a:focus-visible { outline: 2px solid #dfbd87; outline-offset: -4px; }
+}
+
+@media (max-width: 760px) {
+  .site-contact > .call-choice { display: block !important; }
+  .site-contact > .call-choice > summary { display: grid; place-items: center; min-height: 54px; color: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; list-style: none; }
+  .site-contact > .call-choice > summary::-webkit-details-marker { display: none; }
 }

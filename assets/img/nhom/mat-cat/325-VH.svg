@@ -14,6 +14,7 @@
     <path d="M225 198V183M295 198V183M225 188H295M221 192l8 -8M291 192l8 -8"/>
     <path d="M100 111L96 114L260 241L424 114L420 111M92 118l8 -8M420 110l8 8M256 245l8 -8M256 237l8 8"/>
   </g>
+
   <g fill="#34322c" font-family="Arial, sans-serif" font-size="20" font-weight="700">
     <text x="260" y="85" text-anchor="middle">90</text>
     <text x="68" y="164" text-anchor="end">36.3</text>
@@ -21,6 +22,7 @@
     <text x="164" y="184" text-anchor="middle" fill="#a64435" transform="rotate(38 164 184)">60.8</text>
     <text x="356" y="184" text-anchor="middle" fill="#a64435" transform="rotate(-38 356 184)">60.8</text>
   </g>
-  <text x="451" y="195" fill="#817767" opacity="0.11" font-family="Arial, sans-serif" font-size="18" font-weight="700">VH</text>
+
   <text x="28" y="266" fill="#675f53" font-family="Arial, sans-serif" font-size="13">Sơ đồ tham chiếu · Kích thước</text>
+  <text x="466" y="239" text-anchor="middle" fill="#9a7a4a" opacity="0.22" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2" pointer-events="none">VH</text>
 </svg>

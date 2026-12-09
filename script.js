@@ -85,11 +85,11 @@ const heroDesktopSizes = "(min-width: 1440px) 949px, calc((100vw - clamp(40px, 6
 
 function slideTarget({ targetGroup: group, targetHref }) {
   if (typeof targetHref === "string" && /^\/(?:san-pham\/\?category=[a-z\d,-]+|(?:san-pham|giai-phap)\/[a-z\d-]+\.html)$/.test(targetHref)) {
-    return targetHref.slice(1);
+    return targetHref;
   }
   if (typeof group !== "string") return "";
-  if (/^\/?giai-phap\/[a-z\d-]+\.html$/.test(group)) return group.replace(/^\//, "");
-  if (/^[a-z\d-]+(?:,[a-z\d-]+)*$/.test(group)) return "san-pham/?category=" + group;
+  if (/^\/?giai-phap\/[a-z\d-]+\.html$/.test(group)) return "/" + group.replace(/^\//, "");
+  if (/^[a-z\d-]+(?:,[a-z\d-]+)*$/.test(group)) return "/san-pham/?category=" + group;
   return "";
 }
 
@@ -215,7 +215,7 @@ function renderHeroDetails(details) {
     button.setAttribute("aria-pressed", String(selectedDetail === index));
     button.setAttribute("aria-controls", "hero-image");
     const image = new Image();
-    image.alt = "";
+    image.alt = detail.cardAlt || "";
     image.decoding = "async";
     image.loading = "lazy";
     image.src = detail.image;
@@ -379,7 +379,7 @@ new IntersectionObserver(([entry]) => {
 
 async function initHero() {
   try {
-    const response = await fetch("data/hero-slides.json?v=20261208-banner-copy", { signal: AbortSignal.timeout(4000) });
+    const response = await fetch("data/hero-slides.json?v=20261209-image-alt", { signal: AbortSignal.timeout(4000) });
     if (!response.ok) return;
     slides = readHeroSlides(await response.json());
     if (!slides.length) return;

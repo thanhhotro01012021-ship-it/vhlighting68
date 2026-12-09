@@ -43,7 +43,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
   const base = new URL('../', document.currentScript.src);
   const asset = path => {
     const url = new URL(path, base);
-    if (/\.(?:webp|jpe?g|png|svg)$/i.test(url.pathname)) url.searchParams.set('v', '20261208');
+    if (/\.(?:webp|jpe?g|png|svg)$/i.test(url.pathname)) url.searchParams.set('v', '20261209');
     return url.href;
   };
   const escape = value => String(value ?? MISSING).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -262,14 +262,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
 
   const productCode = (product, selected) => selected.code === undefined ? product.code : selected.code;
   const variantMedia = (product, selected) => productMedia.get(product.id)?.get(selected.id);
-  const photoFor = (product, selected) => variantMedia(product, selected)?.photo?.path || selected.images?.[0];
+  const photoFor = (product, selected) => selected.display_image || variantMedia(product, selected)?.photo?.path || selected.images?.[0];
+
+  const aluminumCardCodes = new Set(["10035C-VH","10035N-VH","1010C-VH","1010GN-VH","1010N-VH","10270N-VH","12035C-VH","15050C-VH","15050N-VH","1513XT-VH","1609-VH","1714N-VH","20050C-VH","20050N-VH","2010C-VH","2010N-VH","2013C-VH","2013XT-VH","2020N-VH","2109-VH","2313XT-VH","3010C-VH","3010N-VH","3013C-VH","3013XT-VH","3020C-VH","3020N-VH","3030V-VH","325-VH","3535C-VH","3535N-VH","3760-VH","3810-VH","4010C-VH","4010N-VH","5010C-VH","5013LG-VH","5013XT-VH","5020C-VH","5020N-VH","5035C-VH","5035N-VH","505-VH","5070N-VH","508-VH","509-VH","510-VH","5961-VH","601-VH","605-VH","617-VH","618-VH","619-VH","640-VH","6868-VH","7035C-VH","7035N-VH","7535N-VH","7575N-VH","7635C-VH","7676N-VH","789C-VH","789N-VH"]);
+  const listingPhoto = (product, selected) => {
+    const code = String(productCode(product, selected) || '').trim().toUpperCase();
+    const namedDrawings = { '319-VH': 'pdf3-p1-12', '688-VH': 'pdf3-p1-14' };
+    return isAluminum(product, selected) && (aluminumCardCodes.has(code) || namedDrawings[code])
+      ? 'assets/img/nhom/mat-cat/' + (namedDrawings[code] || code) + '.svg' : photoFor(product, selected);
+  };
 
   function card(product, selected = product, filtered = false) {
     const url = escape(detailUrl(product, filtered ? selected : null));
     const pillar = (selected.evidence || product.evidence)?.sheet === 'TRỤ TƯỜNG';
     const diffuserCover = selected.id === 'pdf2-p2-12';
     const photo = diffuserCover ? 'assets/v2/hero/six-slides/01-diffuser-owner.png'
-      : photoFor(product, selected) || photoFor(product, product);
+      : listingPhoto(product, selected) || listingPhoto(product, product);
     const image = pillar && (selected.evidence || product.evidence)?.row !== 4 ? null : photo;
     const info = filtered ? specRows(product, selected).map(([, value]) => value).filter(known).slice(0, 3) : cardSpecs(product);
     const code = productCode(product, selected);
@@ -291,7 +299,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       const selected = variants(product).find(v => v.id === id) || variants(product)[0];
       const code = productCode(product, selected);
       if (!known(code)) return '';
-      const photo = photoFor(product, selected) || selected.technical_drawings?.[0];
+      const photo = listingPhoto(product, selected) || selected.technical_drawings?.[0];
       const specs = specRows(product, selected).map(([, value]) => value).filter(known).slice(0, 3);
       return '<li><a class="featured-product" href="' + escape(detailUrl(product, selected)) + '">'
         + (photo ? productImage(photo, 400, 300) : '') + '<span><strong>' + escape(selected.name || product.name)
@@ -711,7 +719,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
           probe.src = asset(drawingPath);
         }
       }
-      const galleryEntries = aluminum ? [...drawings, ...photos] : [...photos, ...drawings];
+      const galleryEntries = selected.display_image ? [{ path: selected.display_image, label: 'Mặt cắt' }, ...drawings, ...photos] : aluminum ? [...drawings, ...photos] : [...photos, ...drawings];
       const entries = galleryEntries.filter((entry, index) =>
         galleryEntries.findIndex(item => item.path === entry.path) === index);
       if (!entries.length) {
