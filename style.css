@@ -367,3 +367,10 @@ address { font-style: normal; overflow-wrap: anywhere; }
  .site-header .mega-grid .mega-category { flex-direction:column; justify-content:flex-start; gap:9px; min-height:0; padding:10px 6px; text-align:center; background:#241f19; font-size:12px; }
  .site-header .mega-category .category-photo { flex:0 0 88px; }
 }
+
+.heroimage { touch-action: pan-y pinch-zoom; }
+.heroimage img { user-select: none; -webkit-user-drag: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal-on-scroll.is-revealed { opacity: 1; transform: none; }
+}

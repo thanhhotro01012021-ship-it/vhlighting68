@@ -302,6 +302,21 @@ function showAdjacentSlide(direction) {
   showSlide(requestedIndex + direction);
 }
 
+let heroDrag = null;
+heroImages.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0 || slides.length < 2) return;
+  heroDrag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  if (event.pointerType === "mouse") heroImages.setPointerCapture(event.pointerId);
+});
+heroImages.addEventListener("pointerup", event => {
+  if (!heroDrag || event.pointerId !== heroDrag.id) return;
+  const dx = event.clientX - heroDrag.x, dy = event.clientY - heroDrag.y;
+  heroDrag = null;
+  if (Math.abs(dx) >= 50 && Math.abs(dx) >= Math.abs(dy) * 1.5) showSlide(requestedIndex + (dx < 0 ? 1 : -1));
+});
+heroImages.addEventListener("pointercancel", () => { heroDrag = null; });
+heroImages.addEventListener("dragstart", event => event.preventDefault());
+
 slideControls.addEventListener("click", event => {
   const direction = event.target.closest("button[data-direction]");
   if (direction) showAdjacentSlide(Number(direction.dataset.direction));
@@ -423,3 +438,18 @@ document.querySelectorAll("img:not(.heroimage img, .hero-detail img)").forEach(i
 
 const homeProductQuery = document.getElementById('home-product-query');
 if (homeProductQuery) homeProductQuery.placeholder = 'VD: ray nam châm, VH-CV-01';
+
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-revealed"); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll("main section:not(.hero), main .collection, main .tile, main .vh-intro-grid article").forEach(element => {
+    if (element.getBoundingClientRect().top <= innerHeight) return;
+    element.classList.add("reveal-on-scroll"); observer.observe(element);
+  });
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) { observer.disconnect(); document.querySelectorAll(".reveal-on-scroll").forEach(element => element.classList.add("is-revealed")); }
+  });
+}
