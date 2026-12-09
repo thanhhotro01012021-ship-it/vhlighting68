@@ -79,7 +79,7 @@ let request = 0;
 let automaticPending = false;
 let pointerOver = false;
 let heroVisible = false;
-const rotationDelay = 6500;
+const rotationDelay = 3500;
 const preloadLead = 800;
 const heroDesktopSizes = "(min-width: 1440px) 949px, calc((100vw - clamp(40px, 6vw, 88px)) * .702)";
 
@@ -174,7 +174,7 @@ function scheduleRotation() {
   clearTimeout(preloadTimer);
   nextPicture = null;
   rotationButton.hidden = reducedMotion.matches;
-  rotationButton.textContent = rotating ? "Ⅱ" : "▶";
+  rotationButton.textContent = rotating ? "Ⅱ" : "▶︎";
   rotationButton.setAttribute("aria-label", rotating ? "Tạm dừng tự chạy" : "Phát tự động");
   if (!canRotate()) return;
   const next = (currentIndex + 1) % slides.length;
@@ -345,10 +345,7 @@ detailControls.addEventListener("click", async event => {
 });
 
 hero.addEventListener("focusin", event => {
-  if (event.target !== rotationButton) pauseRotation();
-});
-detailControls.addEventListener("pointerdown", event => {
-  if (event.pointerType === "touch") pauseRotation();
+  if (event.target !== rotationButton && event.target.matches(":focus-visible")) pauseRotation();
 });
 hero.addEventListener("pointerenter", event => {
   if (event.pointerType !== "mouse") return;
