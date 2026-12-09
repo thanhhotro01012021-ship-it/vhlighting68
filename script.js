@@ -337,6 +337,7 @@ detailControls.addEventListener("click", async event => {
     control.setAttribute("aria-pressed", String(control === button));
   }
   displayHeroPicture(picture);
+  heroCTA.href = slideTarget(detail) || slideTarget(slide);
   const caption = detail.sceneCaption ?? [detail.label, heroDetailNote(detail)].filter(Boolean).join(" · ");
   heroCaption.textContent = caption;
   heroCaption.hidden = !caption;
