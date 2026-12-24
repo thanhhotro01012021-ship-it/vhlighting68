@@ -1,20 +1,20 @@
 @font-face {
   font-family: Lora;
   src: url("img/fonts/Lora-Regular.woff2") format("woff2");
-  font-display: optional;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "Nunito Sans";
   src: url("img/fonts/NunitoSans-Regular.woff2") format("woff2");
-  font-display: optional;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "Nunito Sans";
   src: url("img/fonts/NunitoSans-SemiBold.woff2") format("woff2");
   font-weight: 600;
-  font-display: optional;
+  font-display: swap;
 }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }

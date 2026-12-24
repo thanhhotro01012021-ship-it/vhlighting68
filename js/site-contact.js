@@ -1,3 +1,24 @@
+// GA4 Measurement ID (G-XXXXXXX). While empty, nothing is loaded or sent.
+const GA_ID = '';
+if (GA_ID) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_ID);
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.append(tag);
+  const send = name => window.gtag('event', name, { transport_type: 'beacon' });
+  document.addEventListener('click', event => {
+    const href = event.target.closest('a[href]')?.href || '';
+    if (href.startsWith('tel:')) send('click_phone');
+    else if (href.startsWith('https://zalo.me/')) send('click_zalo');
+  });
+  // The quote form opens Zalo from script, so no link click is seen.
+  document.querySelector('.quote-form')?.addEventListener('submit', () => send('click_zalo'));
+}
+
 const original = document.querySelector('.site-contact');
 const mobile = matchMedia('(max-width: 760px)');
 const links = [

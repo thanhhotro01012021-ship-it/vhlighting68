@@ -61,7 +61,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
   const colorChoices = p => known(p.light_color) ? p.light_color.split('/').map(color => color.trim()) : [];
   const GARDEN = 'den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat';
   let products = [], categories = [], categoryRedirects = {};
-  let bestSellers = [], responsiveMedia = {};
+  let bestSellers = [], responsiveMedia = {}, gardenImages = {};
   const productMedia = new Map();
   const aluminumDrawingCache = new Map();
   // Agent03 approved these exact catalogue variants; never reuse a cached rejected drawing.
@@ -162,7 +162,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     || (variant.category && categoryNames.get(variant.category))
     || categoryNames.get(product.subcategory) || categoryNames.get(product.category);
   const categoryUrl = slug => {
-    if (slug === 'den-am-tran') return asset('catalogue/?group=am-tran#am-tran');
     if (slug === 'quat-tran') return asset('catalogue/?group=quat-tran#quat-tran');
     if (slug === LED_ACCESSORIES) return asset('san-pham/phu-kien-led.html');
     const url = new URL('san-pham/', base);
@@ -289,6 +288,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       + '</p>' + (showCode ? '<p class="product-code">' + escape(known(code) ? 'Mã: ' + code : 'Mã đang cập nhật') + '</p>' : '')
       + '<h3><a href="' + url + '">' + escape(name)
       + '</a></h3>' + (info.length ? '<p class="spec-preview">' + escape(info.join(' · ')) + '</p>' : '')
+      + '<p class="card-price">Giá: Inbox Zalo</p>'
       + '<a class="card-link" href="' + url + '" aria-label="Xem chi tiết ' + escape(name) + '">Xem chi tiết ' + arrowIcon + '</a></div></article>';
   }
 
@@ -482,6 +482,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
           + count + ' lựa chọn phù hợp / ' + variants(product).length + ' lựa chọn trong dòng</p></div>'
           + '<a href="' + escape(url.href) + '">Xem cả dòng ' + arrowIcon + '</a></div>';
       }).join('');
+      $('product-grid').classList.remove('is-loading');
       $('product-grid').classList.toggle('search-results', !!query);
       renderFeatured(!query && !hasFilters ? group : '');
       const currentGroup = categorySelect.selectedOptions[0]?.textContent;
@@ -659,6 +660,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     content.innerHTML = '<div class="product-detail-grid">'
       + '<header class="detail-heading"><p class="eyebrow" id="detail-group">' + escape(groupLabel(product)) + '</p><h1 id="detail-name">'
       + escape(product.name) + '</h1><div class="code-row"><p class="product-code" id="detail-code"></p>'
+      + '<p class="card-price">Giá: Inbox Zalo</p>'
       + '<button class="button" type="button" id="request-quote">Hỏi giá qua Zalo ' + arrowIcon + '</button></div>'
       + (options ? '<label class="variant-select" for="variant">'
         + (isAluminum(product) ? 'Chọn phiên bản' : 'Chọn công suất / phiên bản')
@@ -693,9 +695,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       dialog.addEventListener('close', () => dialogOpener?.focus());
     }
 
+    let galleryCleanup = () => {};
     function renderGallery() {
+      galleryCleanup();
       const aluminum = isAluminum(product, selected);
       const media = variantMedia(product, selected);
+      const garden = ['den-san-vuon', 'den-ngoai-that'].includes(selected.category || product.category);
       const entriesFor = (paths, label, replacement) => {
         const replaced = replacement?.replaces || (replacement && paths?.[0]);
         const existing = (paths || []).filter(path => ![replacement?.path, replaced, media?.legacyComposite].includes(path));
@@ -703,7 +708,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         if (replacement?.path) entries.unshift(replacement);
         return entries.map((entry, i) => ({ ...entry, label: label + (entries.length > 1 ? ' ' + (i + 1) : '') }));
       };
-      const photos = entriesFor(selected.images, 'Ảnh sản phẩm', media?.photo);
+      let photos = entriesFor(selected.images, 'Ảnh sản phẩm', media?.photo);
+      if (garden) {
+        const cover = gardenImages[selected.category || product.category]?.[selected.id] || gardenImages[selected.category || product.category]?.[product.id];
+        if (cover?.src) photos = [{ path: cover.src.replace(/^\.\.\//, '').split('?')[0], label: 'Ảnh sản phẩm' }, ...photos.filter(p => p.path.startsWith('data/product-media/application/'))];
+      }
       let drawings = entriesFor(selected.technical_drawings, aluminum ? 'Mặt cắt' : 'Bản vẽ kỹ thuật', media?.drawing);
       const code = productCode(product, selected);
       if (aluminum && approvedAluminumDrawings.get(typeof code === 'string' ? code.trim().toUpperCase() : '')?.has(selected.id) && typeof code === 'string' && /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(code.trim())) {
@@ -731,7 +740,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       $('gallery').innerHTML = '<div class="gallery-main">'
         + '<img id="gallery-image" loading="lazy" alt=""><button type="button" id="gallery-zoom" hidden>Phóng ảnh ' + arrowIcon + '</button></div>'
         + '<p class="gallery-caption" id="gallery-caption" role="status"></p>'
-        + (entries.length > 1 ? '<div class="gallery-thumbs" role="group" aria-label="Chọn ảnh album">' + entries.map(({ path, label }, i) =>
+        + (!garden && entries.length > 1 ? '<div class="gallery-thumbs" role="group" aria-label="Chọn ảnh album">' + entries.map(({ path, label }, i) =>
           '<button type="button" data-image="' + i + '" aria-pressed="false">' + productImage(path, 66, 55)
           + escape(label) + '</button>').join('') + '</div>' : '');
       const image = $('gallery-image');
@@ -751,7 +760,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         const height = current.height || media?.height || image.naturalHeight;
         const zoomSource = current.zoomSrc || media?.zoomSrc || current.path.endsWith('.svg');
         const lowResolution = allowZoom === false || (!zoomSource && (Math.max(width, height) < 800 || Math.min(width, height) < 480));
-        zoom.hidden = lowResolution;
+        zoom.hidden = lowResolution && !garden;
         preview.classList.toggle('is-low-resolution', lowResolution);
         $('gallery-caption').textContent = current.label + (lowResolution ? ' · Ảnh nguồn độ phân giải thấp' : '');
       }
@@ -797,9 +806,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         zoomImage.src = zoomPath ? asset(zoomPath) : image.currentSrc;
         $('zoom-image')?.remove();
         imageDialog.append(zoomImage);
+        imageDialog.querySelector('.garden-zoom-nav')?.remove();
+        if (garden && entries.length > 1) {
+          const nav = document.createElement('div');
+          nav.className = 'garden-zoom-nav';
+          const showZoom = i => {
+            const entry = entries[i];
+            const source = responsiveMedia[entry.path];
+            zoomImage.alt = product.name + ' — ' + entry.label;
+            zoomImage.src = asset(entry.zoomSrc || source?.zoomSrc || source?.src || entry.path);
+            nav.querySelectorAll('button').forEach((button, index) => button.setAttribute('aria-pressed', String(index === i)));
+          };
+          entries.forEach((entry, i) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'button outline';
+            button.textContent = entry.path.startsWith('data/product-media/application/') ? 'Ảnh ứng dụng' : entry.label;
+            button.onclick = () => showZoom(i);
+            nav.append(button);
+          });
+          imageDialog.append(nav);
+          showZoom(entries.indexOf(current));
+        }
         dialogOpener = zoom;
         imageDialog.showModal();
       };
+      image.onclick = () => { if (garden && !zoom.hidden) zoom.click(); };
       showImage(0);
     }
 
@@ -878,14 +910,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       return response.json();
     };
     try {
-      const [catalogue, categoryData, redirects, media, featured, designFiles, sourceData] = await Promise.all([
+      const [catalogue, categoryData, redirects, media, featured, designFiles, sourceData, garden] = await Promise.all([
         json('products'), json('categories'),
         listing ? json('category-redirects') : {}, json('product-media-responsive').catch(() => ({})),
         listing ? json('best-sellers').catch(() => null) : null,
         json('product-media/v2/index').catch(() => null),
-        listing || plaster ? json('catalogue-sources') : { documents: [] }
+        listing || plaster ? json('catalogue-sources') : { documents: [] },
+        !listing && !plaster ? json('garden-category-images').catch(() => ({})) : {}
       ]);
       responsiveMedia = media || {};
+      gardenImages = garden || {};
       bestSellers = Array.isArray(featured?.groups) ? featured.groups.filter(group =>
         group?.title && typeof group.category === 'string' && Array.isArray(group.productIds)) : [];
       categories = categoryData;
@@ -922,6 +956,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       else initDetail();
     } catch {
       if ($('load-error')) $('load-error').hidden = false;
+      if ($('product-grid')) $('product-grid').classList.remove('is-loading');
       if ($('result-count')) $('result-count').textContent = 'Dữ liệu chưa tải được.';
       if ($('plaster-status')) $('plaster-status').textContent = '';
       if ($('detail-status')) $('detail-status').hidden = true;

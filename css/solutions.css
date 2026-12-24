@@ -32,3 +32,8 @@
 .solution-kit-cta__button { display:inline-block; flex-shrink:0; padding:1rem 1.4rem; background:#d5b990; color:#211b17; text-decoration:none; font-weight:600; }
 .solution-kit-cta__button:focus-visible { outline:2px solid white; outline-offset:4px; }
 @media (max-width: 600px) { .solution-kit-cta { align-items:flex-start; flex-direction:column; } }
+
+/* :where keeps .lead and other component margins in charge. */
+:where(.editorial>div,.solution-guide)>h2:not(:first-child){margin-top:56px}
+:where(.editorial>div,.solution-guide)>h3{margin-top:32px}
+:where(.editorial>div,.solution-guide)>:where(h2,h3)+p{margin-top:10px}

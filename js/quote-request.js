@@ -9,7 +9,6 @@
   const status = form.querySelector('#quote-status');
   const help = status.textContent;
   const preview = form.querySelector('#quote-preview');
-  const subject = 'Yêu cầu báo giá VH LIGHTING';
 
   document.querySelectorAll('[data-need]').forEach(link => {
     link.addEventListener('click', event => {
@@ -47,11 +46,15 @@
     const lines = ['Xin chào VH LIGHTING, tôi muốn xin báo giá.', '',
       `Tên: ${customer}`, `Số điện thoại: ${number}`, `Nhu cầu: ${need.value}`];
     if (note.value.trim()) lines.push(`Ghi chú: ${note.value.trim()}`);
-    const message = lines.join('\r\n');
+    const message = lines.join('\n');
     preview.querySelector('textarea').value = message;
     preview.hidden = false;
-    status.textContent = 'Kiểm tra và gửi yêu cầu trong ứng dụng email. Nếu ứng dụng chưa mở, hãy sao chép nội dung bên dưới.';
-    window.location.href = `mailto:vatvuhoanglighting@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    status.textContent = 'Hãy sao chép nội dung bên dưới, dán vào Zalo và bấm gửi.';
+    // Copy before opening Zalo: the tab loses focus afterwards and the browser may refuse.
+    navigator.clipboard?.writeText(message).then(() => {
+      status.textContent = 'Đã sao chép nội dung. Dán vào Zalo và bấm gửi để VH LIGHTING báo giá.';
+    }, () => {});
+    window.open('https://zalo.me/0877933362?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
   });
 
   form.querySelector('fieldset').disabled = false;
