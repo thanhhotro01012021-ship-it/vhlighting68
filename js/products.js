@@ -711,7 +711,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       let photos = entriesFor(selected.images, 'Ảnh sản phẩm', media?.photo);
       if (garden) {
         const cover = gardenImages[selected.category || product.category]?.[selected.id] || gardenImages[selected.category || product.category]?.[product.id];
-        if (cover?.src) photos = [{ path: cover.src.replace(/^\.\.\//, '').split('?')[0], label: 'Ảnh sản phẩm' }, ...photos.filter(p => p.path.startsWith('data/product-media/application/'))];
+        if (cover?.src) photos = [{ path: cover.src.replace(/^\.\.\//, '').split('?')[0], label: 'Ảnh sản phẩm' },
+          ...[...(selected.images || []), ...(product.images || [])].filter(path => path.startsWith('data/product-media/application/'))
+            .slice(0, 1).map(path => ({ path, label: 'Ảnh minh họa ứng dụng' }))];
       }
       let drawings = entriesFor(selected.technical_drawings, aluminum ? 'Mặt cắt' : 'Bản vẽ kỹ thuật', media?.drawing);
       const code = productCode(product, selected);
@@ -740,7 +742,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       $('gallery').innerHTML = '<div class="gallery-main">'
         + '<img id="gallery-image" loading="lazy" alt=""><button type="button" id="gallery-zoom" hidden>Phóng ảnh ' + arrowIcon + '</button></div>'
         + '<p class="gallery-caption" id="gallery-caption" role="status"></p>'
-        + (!garden && entries.length > 1 ? '<div class="gallery-thumbs" role="group" aria-label="Chọn ảnh album">' + entries.map(({ path, label }, i) =>
+        + (entries.length > 1 ? '<div class="gallery-thumbs" role="group" aria-label="Chọn ảnh album">' + entries.map(({ path, label }, i) =>
           '<button type="button" data-image="' + i + '" aria-pressed="false">' + productImage(path, 66, 55)
           + escape(label) + '</button>').join('') + '</div>' : '');
       const image = $('gallery-image');
@@ -821,7 +823,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'button outline';
-            button.textContent = entry.path.startsWith('data/product-media/application/') ? 'Ảnh ứng dụng' : entry.label;
+            button.textContent = entry.label;
             button.onclick = () => showZoom(i);
             nav.append(button);
           });
