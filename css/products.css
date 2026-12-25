@@ -186,3 +186,19 @@
 @media (scripting: enabled) {
   .product-grid.is-loading, #detail-status:not([hidden]) { min-height: 100vh; }
 }
+
+.detail-price { margin: 14px 0 0; color: #795c30; }
+.detail-price strong { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.2; }
+.detail-price small { color: var(--muted); margin-left: 6px; }
+.option-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.option-row p { flex-basis: 100%; margin: 0; font-weight: 700; }
+.option-row button { min-height: 44px; min-width: 60px; padding: 8px 14px; border: 1px solid #cfc3a8; background: #fff; color: var(--ink); font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
+.option-row button:hover { border-color: var(--ink); }
+.option-row button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.option-row button:focus-visible, .buy-row input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.buy-row { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+.buy-row input { width: 76px; min-height: 52px; padding: 8px; border: 1px solid #cfc3a8; background: #fff; color: var(--ink); font: inherit; font-size: 16px; text-align: center; }
+.buy-row .button { flex: 1; margin: 0; justify-content: center; text-align: center; }
+.buy-status { margin: 10px 0 0; font-weight: 700; }
+.buy-status:empty { display: none; }
+@media (max-width: 420px) { .buy-row { flex-wrap: wrap; } .buy-row .button { flex-basis: 100%; } }

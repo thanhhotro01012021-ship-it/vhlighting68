@@ -50,6 +50,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
   const { normalize, compact } = ProductSearch;
   const known = value => value !== null && value !== undefined && value !== '' && value !== MISSING;
   const variants = product => product.variants || [product];
+  const money = amount => amount.toLocaleString('vi-VN') + 'đ';
+  const priceText = version => !version.price ? 'Giá: Inbox Zalo'
+    : money(version.price.amount) + (version.price.rgb_amount ? ' (RGB: ' + money(version.price.rgb_amount) + ')' : '');
+  const cardPrice = versions => {
+    const amounts = versions.filter(v => v.price).map(v => v.price.amount);
+    return amounts.length ? money(Math.min(...amounts)) : 'Giá: Inbox Zalo';
+  };
   const powerKey = p => ProductSearch.powerLabel(p.power_w, p.power_unit) || MISSING;
   const voltageKey = p => p.voltage_label ?? (typeof p.voltage_v === 'number' ? `${p.voltage_v} V` : p.voltage_v ?? MISSING);
   const voltageChoices = p => {
@@ -288,7 +295,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       + '</p>' + (showCode ? '<p class="product-code">' + escape(known(code) ? 'Mã: ' + code : 'Mã đang cập nhật') + '</p>' : '')
       + '<h3><a href="' + url + '">' + escape(name)
       + '</a></h3>' + (info.length ? '<p class="spec-preview">' + escape(info.join(' · ')) + '</p>' : '')
-      + '<p class="card-price">Giá: Inbox Zalo</p>'
+      + '<p class="card-price">' + cardPrice(filtered ? [selected] : variants(product)) + '</p>'
       + '<a class="card-link" href="' + url + '" aria-label="Xem chi tiết ' + escape(name) + '">Xem chi tiết ' + arrowIcon + '</a></div></article>';
   }
 
@@ -655,13 +662,35 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       return [printedTitle || summary, v.light_color, voltageKey(v), v.specifications?.material, v.specifications?.led_chip,
         v.specifications?.dimensions, v.specifications?.warranty].filter(known).join(' · ') || 'Phiên bản ' + (i + 1);
     };
-    const options = allVersions.length > 1 ? allVersions.map((v, i) =>
+    const priced = allVersions.some(v => v.price);
+    const samePower = version => allVersions.filter(v => powerKey(v) === powerKey(version));
+    // Short labels: add one differing field at a time until versions of the same power can be told apart.
+    const optionLabels = group => {
+      const text = value => known(value) ? String(value).replace(/\s+/g, ' ').trim() : '';
+      const code = v => text(productCode(product, v));
+      const spec = key => v => text(v.specifications?.[key]);
+      const fields = [spec('dimensions'), v => text(v.light_color), spec('led_chip'),
+        v => spec('driver')(v) && 'Nguồn ' + spec('driver')(v), v => text(voltageKey(v)), spec('material'),
+        spec('beam_angle'), spec('luminous_efficacy'), spec('ip_rating'), spec('warranty'), code];
+      if (group[0].evidence?.sheet === 'TRỤ TƯỜNG') fields.unshift(code);
+      let labels = group.map(() => '');
+      for (const field of fields) {
+        const next = group.map((v, i) => [labels[i], field(v)].filter(Boolean).join(' · '));
+        if (new Set(next).size > new Set(labels).size) labels = next;
+      }
+      return labels.map((label, i) => label || 'Phiên bản ' + (i + 1));
+    };
+    const options = allVersions.length > 1 && !priced ? allVersions.map((v, i) =>
       '<option value="' + escape(v.id) + '">' + escape(versionLabel(v, i)) + '</option>').join('') : '';
     content.innerHTML = '<div class="product-detail-grid">'
       + '<header class="detail-heading"><p class="eyebrow" id="detail-group">' + escape(groupLabel(product)) + '</p><h1 id="detail-name">'
       + escape(product.name) + '</h1><div class="code-row"><p class="product-code" id="detail-code"></p>'
-      + '<p class="card-price">Giá: Inbox Zalo</p>'
-      + '<button class="button" type="button" id="request-quote">Hỏi giá qua Zalo ' + arrowIcon + '</button></div>'
+      + (priced ? '</div><p class="detail-price" aria-live="polite"><strong id="detail-price"></strong> <small id="price-note">Chưa gồm VAT</small></p>'
+        + '<div id="version-options"></div><div class="buy-row"><label for="quantity">Số lượng</label>'
+        + '<input id="quantity" type="number" inputmode="numeric" min="1" step="1" value="1">'
+        : '<p class="card-price" id="detail-price"></p>')
+      + '<button class="button" type="button" id="request-quote"></button></div>'
+      + (priced ? '<p class="buy-status" id="buy-status" role="status"></p>' : '')
       + (options ? '<label class="variant-select" for="variant">'
         + (isAluminum(product) ? 'Chọn phiên bản' : 'Chọn công suất / phiên bản')
         + '<select id="variant">' + options + '</select></label>' : '')
@@ -708,7 +737,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         if (replacement?.path) entries.unshift(replacement);
         return entries.map((entry, i) => ({ ...entry, label: label + (entries.length > 1 ? ' ' + (i + 1) : '') }));
       };
-      let photos = entriesFor(selected.images, 'Ảnh sản phẩm', media?.photo);
+      let photos = entriesFor(selected.images, 'Ảnh sản phẩm', media?.photo)
+        .map(p => p.path.startsWith('data/product-media/application/') ? { ...p, label: 'Ảnh minh họa ứng dụng' } : p);
       if (garden) {
         const cover = gardenImages[selected.category || product.category]?.[selected.id] || gardenImages[selected.category || product.category]?.[product.id];
         if (cover?.src) photos = [{ path: cover.src.replace(/^\.\.\//, '').split('?')[0], label: 'Ảnh sản phẩm' },
@@ -837,15 +867,46 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       showImage(0);
     }
 
+    function selectVersion(version) {
+      selected = version;
+      const url = new URL(location.href);
+      url.searchParams.set('variant', selected.id);
+      history.replaceState(null, '', url);
+      renderSelected();
+    }
+
+    function renderOptions() {
+      const row = (title, items) => items.length < 2 ? '' : '<div class="option-row" role="group" aria-label="' + title + '"><p>' + title + '</p>'
+        + items.map(([version, label, active]) => '<button type="button" data-version="' + escape(version.id) + '" aria-pressed="' + active + '">'
+          + escape(label) + '</button>').join('') + '</div>';
+      const group = samePower(selected);
+      const labels = optionLabels(group);
+      const current = labels[group.indexOf(selected)];
+      const powers = allVersions.filter((v, i) => allVersions.findIndex(item => powerKey(item) === powerKey(v)) === i);
+      $('version-options').innerHTML = row('Công suất', powers.map(v => {
+        // Keep the chosen colour/size when the new power also has it.
+        const target = samePower(v);
+        const same = target.includes(selected) ? selected : target[optionLabels(target).indexOf(current)] || target[0];
+        return [same, known(powerKey(v)) ? powerKey(v) : 'Khác', target.includes(selected)];
+      })) + row('Phiên bản', group.map((v, i) => [v, labels[i], labels[i] === current])
+        .filter(([, label], i) => labels.indexOf(label) === i));
+    }
+
     function renderSelected() {
       const code = codeFor();
       const aluminum = isAluminum(product, selected);
       $('detail-group').textContent = groupLabel(product, selected) || '';
       $('breadcrumb-name').textContent = known(code) ? code : product.name;
       $('detail-code').textContent = known(code) ? 'Mã sản phẩm: ' + code : 'Mã sản phẩm đang cập nhật';
-      $('request-quote').textContent = known(code) ? 'Hỏi giá qua Zalo ' : 'Hỏi mẫu qua Zalo ';
+      $('detail-price').textContent = priceText(selected);
+      if (priced) {
+        $('price-note').hidden = !selected.price;
+        $('buy-status').textContent = '';
+        renderOptions();
+      }
+      $('request-quote').textContent = selected.price ? 'Đặt mua qua Zalo ' : known(code) ? 'Hỏi giá qua Zalo ' : 'Hỏi mẫu qua Zalo ';
       $('request-quote').insertAdjacentHTML('beforeend', arrowIcon);
-      $('quote-title').textContent = known(code) ? 'Nhận báo giá sản phẩm' : 'Hỏi mẫu sản phẩm';
+      $('quote-title').textContent = selected.price ? 'Đặt mua sản phẩm' : known(code) ? 'Nhận báo giá sản phẩm' : 'Hỏi mẫu sản phẩm';
       const specs = selected.specifications || {};
       const rows = specRows(product, selected).filter(([, value]) => known(value));
       $('technical-summary').innerHTML = rows.length
@@ -866,25 +927,35 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     if ($('variant')) {
       $('variant').value = selected.id;
       $('variant').onchange = () => {
-        selected = product.variants.find(v => v.id === $('variant').value);
-        const url = new URL(location.href);
-        url.searchParams.set('variant', selected.id);
-        history.replaceState(null, '', url);
-        renderSelected();
+        selectVersion(product.variants.find(v => v.id === $('variant').value));
       };
     }
+    if (priced) $('version-options').onclick = event => {
+      const id = event.target.closest('button')?.dataset.version;
+      if (!id) return;
+      const title = event.target.closest('.option-row').getAttribute('aria-label');
+      selectVersion(allVersions.find(v => v.id === id));
+      $('version-options').querySelector('[aria-label="' + title + '"] [aria-pressed="true"]')?.focus();
+    };
     $('request-quote').onclick = () => {
       const code = codeFor();
+      if (priced && !$('quantity').reportValidity()) return;
+      const quantity = priced ? $('quantity').value || '1' : '';
       const specs = specRows(product, selected).filter(([, value]) => known(value)).map(([label, value]) => label + ': ' + value);
-      const message = [known(code) ? 'Xin chào VH LIGHTING, tôi muốn hỏi giá:' : 'Xin chào VH LIGHTING, tôi muốn hỏi mẫu:',
+      const message = [selected.price ? 'Xin chào VH LIGHTING, tôi muốn đặt mua:' : known(code) ? 'Xin chào VH LIGHTING, tôi muốn hỏi giá:' : 'Xin chào VH LIGHTING, tôi muốn hỏi mẫu:',
         product.name, known(code) ? 'Mã sản phẩm: ' + code : '',
         allVersions.length > 1 ? 'Phiên bản: ' + versionLabel(selected, allVersions.indexOf(selected)) : '',
-        ...specs, 'Vui lòng tư vấn thông số và tình trạng sản phẩm.'].join('\n');
+        selected.price ? 'Giá niêm yết: ' + priceText(selected) + ' (chưa gồm VAT)' : '', quantity && 'Số lượng: ' + quantity, ...specs, 'Vui lòng tư vấn thông số và tình trạng sản phẩm.'].filter(Boolean).join('\n');
       $('quote-message').value = message;
       $('quote-zalo').href = 'https://zalo.me/0877933362?text=' + encodeURIComponent(message);
       $('copy-status').textContent = '';
       dialogOpener = $('request-quote');
-      quoteDialog.showModal();
+      if (!priced) return quoteDialog.showModal();
+      // Copy before opening Zalo: the tab loses focus afterwards. The dialog is the manual fallback.
+      const copied = navigator.clipboard ? navigator.clipboard.writeText(message) : Promise.reject();
+      copied.then(() => { $('buy-status').textContent = 'Đã sao chép đơn. Dán vào khung chat Zalo rồi bấm gửi.'; },
+        () => quoteDialog.showModal());
+      window.open($('quote-zalo').href, '_blank', 'noopener,noreferrer');
     };
     $('copy-quote').onclick = async () => {
       try {
