@@ -46,7 +46,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
   const base = new URL('../', document.currentScript.src);
   const asset = path => {
     const url = new URL(path, base);
-    if (/\.(?:webp|jpe?g|png|svg)$/i.test(url.pathname)) url.searchParams.set('v', '20261209');
+    if (/\.(?:webp|jpe?g|png|svg)$/i.test(url.pathname)) url.searchParams.set('v', /\/dkled\/garden\//.test(url.pathname) ? '20261225-white' : '20261209');
     return url.href;
   };
   const escape = value => String(value ?? MISSING).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -384,15 +384,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     const typeName = sheet => (sheet[0] + sheet.slice(1).toLowerCase()).replace(/^Led /, 'LED ').replace('luxury', 'Luxury');
     const gardenTypes = new Map();
     for (const product of products) if (product.category === 'den-san-vuon') {
-      const type = gardenTypes.get(typeOf(product)) || { name: typeName(product.evidence.sheet), count: 0 };
+      const type = gardenTypes.get(typeOf(product)) || { name: typeName(product.evidence.sheet), count: 0, image: asset(responsiveMedia[product.images[0]]?.src || product.images[0]) };
       type.count++;
       gardenTypes.set(typeOf(product), type);
     }
     for (const [value, { name }] of gardenTypes) $('type').add(new Option(name, value));
     const typeButtons = $('garden-types');
     typeButtons.innerHTML = [['', { name: 'Tất cả', count: [...gardenTypes.values()].reduce((sum, type) => sum + type.count, 0) }], ...gardenTypes]
-      .map(([value, { name, count }]) => '<button class="button outline" type="button" data-type="' + escape(value) + '">'
-        + escape(name) + ' (' + count + ')</button>').join('');
+      .map(([value, { name, count, image }]) => '<button type="button" data-type="' + escape(value) + '">'
+        + '<span class="type-photo">' + (image ? '<img src="' + escape(image) + '" alt="" width="64" height="48" loading="lazy" decoding="async">' : '') + '</span>'
+        + '<b>' + escape(name) + '</b><small>' + count + ' mẫu</small></button>').join('');
     typeButtons.onclick = event => {
       const button = event.target.closest('button');
       if (!button) return;
