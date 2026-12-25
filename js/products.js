@@ -291,6 +291,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
   const isColored = product => variants(product).length > 1 && LED_STRIPS.split(',').includes(product.category);
   const colorName = (product, version) => product.name.replace(/ \(.*$/, '') + ' · ' + version.display_label;
 
+  // "DSV-01 ĐẦU ĐÈN SÂN VƯỜN LED" reads "Đầu đèn sân vườn LED" in chat messages.
+  function readableName(name) {
+    if (name !== name.toUpperCase() || !/[^\x00-\x7f]/.test(name)) return name.replace(/ \(\d+ màu ánh sáng\)$/, '');
+    const text = name.replace(/^(?:[A-Z]+-?\d+[A-Z]? (?:- )?|GC - )/, '').toLowerCase()
+      .replace(/\b(?:led|cob|smd|rgb|cnc|abs|vh|ltv|ltum?|[a-z]+\d+(?:-n)?|\d+v)\b/g, word => word.toUpperCase());
+    return text[0].toUpperCase() + text.slice(1);
+  }
+
   const colorDot = version => LED_COLORS[version.light_color] ? '<span class="color-dot" style="background:' + LED_COLORS[version.light_color][1] + '"></span>' : '';
 
   function card(product, selected = product, filtered = false) {
@@ -1038,11 +1046,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       const code = codeFor();
       if (priced && !$('quantity').reportValidity()) return;
       const quantity = priced ? $('quantity').value || '1' : '';
-      const specs = specRows(product, selected).filter(([, value]) => known(value)).map(([label, value]) => label + ': ' + value);
-      const message = [selected.price ? 'Xin chào VH LIGHTING, tôi muốn đặt mua:' : known(code) ? 'Xin chào VH LIGHTING, tôi muốn hỏi giá:' : 'Xin chào VH LIGHTING, tôi muốn hỏi mẫu:',
-        product.name, known(code) ? 'Mã sản phẩm: ' + code : '',
-        allVersions.length > 1 ? 'Phiên bản: ' + versionLabel(selected, allVersions.indexOf(selected)) : '',
-        selected.price ? 'Giá niêm yết: ' + priceText(selected) + ' (chưa gồm VAT)' : '', quantity && 'Số lượng: ' + quantity, ...specs, 'Vui lòng tư vấn thông số và tình trạng sản phẩm.'].filter(Boolean).join('\n');
+      const chosen = $('version-options') ? [...$('version-options').querySelectorAll('[aria-pressed="true"]')].map(button => button.textContent.trim())
+        : allVersions.length > 1 ? [versionLabel(selected, allVersions.indexOf(selected))] : [];
+      const power = known(powerKey(selected)) ? powerKey(selected) : '';
+      const details = [known(code) && 'Mã: ' + code, ...chosen.filter(label => label !== code && label !== power), power.replace(/ (?=W)/, '')];
+      const message = ['Tôi quan tâm đến mẫu này, bên bạn còn không?', readableName(product.name), details.filter(Boolean).join(', '),
+        selected.price && 'Giá: ' + priceText(selected) + '/cái (chưa VAT)', quantity > 1 && 'Số lượng: ' + quantity,
+        location.origin + location.pathname.replace(/\.html$/, '') + location.search].filter(Boolean).join('\n');
       $('quote-message').value = message;
       $('quote-zalo').href = 'https://zalo.me/0877933362?text=' + encodeURIComponent(message);
       $('copy-status').textContent = '';
