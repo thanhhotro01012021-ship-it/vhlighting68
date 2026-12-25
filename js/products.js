@@ -9,6 +9,9 @@ const ProductSearch = (() => {
     const key = familyKey(query);
     return key ? products.filter(product => familyKey(product.name) === key) : [];
   };
+  // Garden lamps only: the workbook writes 12/24/220V, 12/24V/220V, 24V-220V, 24VDC...; show 12V/24V/220V.
+  const gardenVoltage = label => /^\d+V?(?:[/-]\d+V?)*(?:DC)?$/i.test(label ?? '')
+    ? label.match(/\d+/g).map(value => value + 'V').join('/') + (/DC$/i.test(label) ? ' DC' : '') : label;
   const fields = (product, variant, labels = []) => [product.name, variant.name, product.code, variant.code,
     ...(product.legacy_codes || []), ...labels,
     variant.power_w != null ? `${variant.power_w}${variant.power_unit || 'W'}` : '',
@@ -30,7 +33,7 @@ const ProductSearch = (() => {
     if (!/^\d+(?:[.,]\d+)?(?:[x×]\d+(?:[.,]\d+)?)?$/i.test(raw)) return '';
     return raw.replace(/×/g, 'x').replace(/\./g, ',') + ' ' + (unit && normalize(unit) !== 'dang cap nhat' ? unit.toUpperCase() : 'W');
   };
-  return { normalize, compact, matches, rank, families, powerLabel };
+  return { normalize, compact, matches, rank, families, powerLabel, gardenVoltage };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = ProductSearch;
 
@@ -61,8 +64,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
   const voltageKey = p => p.voltage_label ?? (typeof p.voltage_v === 'number' ? `${p.voltage_v} V` : p.voltage_v ?? MISSING);
   const voltageChoices = p => {
     if (typeof p.voltage_v === 'number') return [p.voltage_v + ' V'];
-    const voltage = voltageKey(p);
-    return /^(?:\d+\s*V?\s*\/\s*)+\d+\s*V$/i.test(voltage)
+    const voltage = voltageKey(p).replace(/V DC$/, 'V');
+    if (/pin/i.test(voltage)) return [];
+    return /^(?:\d+\s*V?\s*\/\s*)*\d+V$/i.test(voltage) || /^(?:\d+\s*V?\s*\/\s*)+\d+\s*V$/i.test(voltage)
       ? voltage.split('/').map(part => parseInt(part, 10) + ' V') : [voltage];
   };
   const colorChoices = p => known(p.light_color) ? p.light_color.split('/').map(color => color.trim()) : [];
@@ -333,7 +337,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
 
   function initListing() {
     let visible = PAGE_SIZE;
-    const controls = ['category', 'power', 'voltage', 'color'];
+    const controls = ['category', 'type', 'power', 'voltage', 'color'];
     const categorySelect = $('category');
     const search = $('search');
     search.placeholder = 'VD: ray nam châm, VH-CV-01';
@@ -364,14 +368,45 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
 
     function refreshOptions(group) {
       const groupVariants = products.flatMap(product => variants(product)
-        .filter(variant => !group || inCategory(product, group, variant)));
+        .filter(variant => (!group || inCategory(product, group, variant))
+          && (!$('type').value || typeOf(variant) === $('type').value)));
       const choices = { power: groupVariants.map(powerKey), voltage: groupVariants.flatMap(voltageChoices), color: groupVariants.flatMap(colorChoices) };
       for (const key of ['power', 'voltage', 'color']) {
         const previous = $(key).value;
         const sorted = [...new Set(choices[key].filter(known))].sort((a, b) => String(a).localeCompare(String(b), 'vi', { numeric: true }));
         $(key).length = 1;
-        for (const value of sorted) $(key).add(new Option(value, value));
+        for (const value of sorted) $(key).add(new Option(key === 'voltage' && group === GARDEN ? value.replace(/ V$/, 'V') : value, value));
         $(key).value = sorted.includes(previous) ? previous : '';
+      }
+    }
+    // Garden lamp types are the sheets of the owner's price workbook.
+    const typeOf = item => normalize(item.evidence?.sheet || '').replace(/\s+/g, '-');
+    const typeName = sheet => (sheet[0] + sheet.slice(1).toLowerCase()).replace(/^Led /, 'LED ').replace('luxury', 'Luxury');
+    const gardenTypes = new Map();
+    for (const product of products) if (product.category === 'den-san-vuon') {
+      const type = gardenTypes.get(typeOf(product)) || { name: typeName(product.evidence.sheet), count: 0 };
+      type.count++;
+      gardenTypes.set(typeOf(product), type);
+    }
+    for (const [value, { name }] of gardenTypes) $('type').add(new Option(name, value));
+    const typeButtons = $('garden-types');
+    typeButtons.innerHTML = [['', { name: 'Tất cả', count: [...gardenTypes.values()].reduce((sum, type) => sum + type.count, 0) }], ...gardenTypes]
+      .map(([value, { name, count }]) => '<button class="button outline" type="button" data-type="' + escape(value) + '">'
+        + escape(name) + ' (' + count + ')</button>').join('');
+    typeButtons.onclick = event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      $('type').value = button.dataset.type;
+      change(true);
+    };
+    function syncTypes(group) {
+      const garden = group === GARDEN;
+      if (!garden) $('type').value = '';
+      typeButtons.hidden = $('type').hidden = $('type').labels[0].hidden = !garden;
+      for (const button of typeButtons.children) {
+        const active = button.dataset.type === $('type').value;
+        button.setAttribute('aria-pressed', active);
+        if (active && garden) typeButtons.scrollLeft = button.offsetLeft - typeButtons.offsetLeft - 20;
       }
     }
     refreshOptions('');
@@ -430,6 +465,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       const supplyPhrase = /^(?:(?:bo )?nguon|driver)(?:\s+led)?\b/.exec(query);
       const group = categorySelect.value;
       const sourceOnly = !!supplyPhrase || group === LED_SUPPLIES;
+      syncTypes(group);
       refreshOptions(group);
       const voltage = $('voltage').value;
       writeUrl();
@@ -456,6 +492,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
           || (known(code) && exactCode && compact(code).includes(exactCode));
       };
       const matchesVariant = (product, variant) => (!group || inCategory(product, group, variant))
+        && (!$('type').value || typeOf(variant) === $('type').value)
         && (!namedFamilies.length || namedFamilies.includes(product))
         && (!namedGroup || inCategory(product, namedGroup, variant))
         && (!sourceOnly || isSupply(product, variant))
@@ -491,9 +528,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       }).join('');
       $('product-grid').classList.remove('is-loading');
       $('product-grid').classList.toggle('search-results', !!query);
-      renderFeatured(!query && !hasFilters ? group : '');
+      renderFeatured(!query && !hasFilters && !$('type').value ? group : '');
       const currentGroup = categorySelect.selectedOptions[0]?.textContent;
-      $('listing-title').textContent = group ? currentGroup : 'Danh mục sản phẩm';
+      $('listing-title').textContent = $('type').value ? $('type').selectedOptions[0].textContent : group ? currentGroup : 'Danh mục sản phẩm';
       const subgroups = $('aluminum-subgroups');
       subgroups.hidden = (group || namedGroup) !== 'nhom';
       let previousLabel;
@@ -1003,6 +1040,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       const categoryOrder = new Map(categories.map((c, i) => [c.slug, i]));
       const documentOrder = new Map(sourceData.documents.map((source, i) => [source.id, i]));
       const sheetOrder = new Map(sourceData.documents.flatMap(source => Object.keys(source.sheets || {})).map((sheet, i) => [sheet, i]));
+      for (const product of catalogue.products) if (product.category === 'den-san-vuon')
+        for (const item of [product, ...product.variants]) item.voltage_label = ProductSearch.gardenVoltage(item.voltage_label);
       products = [...catalogue.products, ...(catalogue.uncoded_products || [])]
         .sort((a, b) => (categoryOrder.get(a.category) ?? Infinity) - (categoryOrder.get(b.category) ?? Infinity)
           || ((a.catalogue_order ?? Number.MAX_SAFE_INTEGER) - (b.catalogue_order ?? Number.MAX_SAFE_INTEGER))
