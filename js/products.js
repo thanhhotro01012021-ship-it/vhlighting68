@@ -70,6 +70,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       ? voltage.split('/').map(part => parseInt(part, 10) + ' V') : [voltage];
   };
   const colorChoices = p => known(p.light_color) ? p.light_color.split('/').map(color => color.trim()) : [];
+  // Colour names as printed in the LED catalogue.
+  const LED_COLORS = { RED: ['Đỏ', '#e5191f'], YELOW: ['Vàng', '#ffc400'], GREEN: ['Xanh lá', '#19b536'], BLUE: ['Xanh dương', '#1450e6'],
+    'ICE BLUE': ['Xanh băng', '#7fdcff'], PINK: ['Hồng', '#ff5fae'], PURPLE: ['Tím', '#8a2be2'], 'MARS GREEN': ['Xanh ngọc', '#19d3b0'],
+    ORANGE: ['Vàng cam', '#ff8a00'], LEMON: ['Vàng chanh', '#e8f03a'], '3000K': ['3000K', '#ffd9a0'], '4000K': ['4000K', '#fff0d2'], '6500K': ['6500K', '#eef5ff'] };
   const DECORATIVE = 'den-trang-tri';
   const GARDEN = 'den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat';
   let products = [], categories = [], categoryRedirects = {};
@@ -143,14 +147,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     ['325-VH', new Set(['pdf4-p4-13'])]
   ]);
   let categoryNames = new Map();
-  const LED_STRIPS = 'led-12v,led-24v';
+  const LED_STRIPS = 'led-12v,led-24v,led-220v,led-ip68,led-neon';
   const LED_SUPPLIES = 'nguon-led';
   const LED_ACCESSORIES = 'phu-kien-led';
   const PLASTER = 'nhom-phao-thach-cao';
   const CORNER = 'nhom-goc';
   const aluminumGroups = ['nhom', 'led-thanh-nhom', PLASTER, CORNER, 'phu-kien-nhom'];
   const priorityGroups = [
-    [LED_STRIPS, 'Dây LED 12V/24V'],
+    [LED_STRIPS, 'Dây LED'],
     [LED_SUPPLIES, 'Nguồn LED 12V/24V'],
     ['ray-nam-cham', 'Hệ ray nam châm'],
     ['nhom', 'Hệ nhôm định hình'],
@@ -285,6 +289,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       ? 'assets/img/nhom/mat-cat/' + (namedDrawings[code] || code) + '.svg' : photoFor(product, selected);
   };
 
+  // Each colour of an LED strip is its own card; the detail page offers all colours of that strip.
+  const isColored = product => variants(product).length > 1 && LED_STRIPS.split(',').includes(product.category);
+  const colorName = (product, version) => product.name.replace(/ \(.*$/, '') + ' · ' + version.display_label;
+
+  const colorDot = version => LED_COLORS[version.light_color] ? '<span class="color-dot" style="background:' + LED_COLORS[version.light_color][1] + '"></span>' : '';
+
   function card(product, selected = product, filtered = false) {
     const url = escape(detailUrl(product, filtered ? selected : null));
     const pillar = (selected.evidence || product.evidence)?.sheet === 'TRỤ TƯỜNG';
@@ -292,9 +302,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     const photo = diffuserCover ? 'assets/v2/hero/six-slides/01-diffuser-owner.png'
       : listingPhoto(product, selected) || listingPhoto(product, product);
     const image = pillar && (selected.evidence || product.evidence)?.row !== 4 ? null : photo;
-    const info = filtered ? specRows(product, selected).map(([, value]) => value).filter(known).slice(0, 3) : cardSpecs(product);
+    const info = filtered && !isColored(product) ? specRows(product, selected).map(([, value]) => value).filter(known).slice(0, 3) : cardSpecs(product);
     const code = productCode(product, selected);
-    const name = pillar && known(code) ? 'Đèn LED trụ tường ngoài trời ' + code : (filtered && selected.name || product.name);
+    const name = pillar && known(code) ? 'Đèn LED trụ tường ngoài trời ' + code : filtered && isColored(product) ? colorName(product, selected) : (filtered && selected.name || product.name);
     const showCode = variants(product).length === 1 || filtered;
     return '<article class="product-card' + (image ? '' : ' no-photo') + '">'
       + (image ? '<a href="' + url + '" tabindex="-1" aria-hidden="true">' + productImage(image, diffuserCover ? 960 : 400, diffuserCover ? 960 : 300) + '</a>' : '')
@@ -302,6 +312,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       + '</p>' + (showCode ? '<p class="product-code">' + escape(known(code) ? 'Mã: ' + code : 'Mã đang cập nhật') + '</p>' : '')
       + '<h3><a href="' + url + '">' + escape(name)
       + '</a></h3>' + (info.length ? '<p class="spec-preview">' + escape(info.join(' · ')) + '</p>' : '')
+      + (isColored(product) ? '<p class="card-colors">' + product.variants.map(colorDot).join('') + '<span>' + product.variants.length + ' lựa chọn màu</span></p>' : '')
       + '<p class="card-price">' + cardPrice(filtered ? [selected] : variants(product)) + '</p>'
       + '<a class="card-link" href="' + url + '" aria-label="Xem chi tiết ' + escape(name) + '">Xem chi tiết ' + arrowIcon + '</a></div></article>';
   }
@@ -378,12 +389,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         const previous = $(key).value;
         const sorted = [...new Set(choices[key].filter(known))].sort((a, b) => String(a).localeCompare(String(b), 'vi', { numeric: true }));
         $(key).length = 1;
-        for (const value of sorted) $(key).add(new Option(key === 'voltage' && group === GARDEN ? value.replace(/ V$/, 'V') : value, value));
+        for (const value of sorted) $(key).add(new Option(key === 'voltage' && group === GARDEN ? value.replace(/ V$/, 'V') : key === 'color' && LED_COLORS[value]?.[0] || value, value));
         $(key).value = sorted.includes(previous) ? previous : '';
       }
     }
-    // Garden lamp types are the sheets of the owner's price workbook; decorative types are the start of the product name.
-    const typeName = product => inCategory(product, DECORATIVE)
+    // LED types are the catalogue categories, garden lamp types the sheets of the owner's price workbook, decorative types the start of the product name.
+    const typeName = product => LED_STRIPS.split(',').includes(product.category) ? categoryNames.get(product.category) : inCategory(product, DECORATIVE)
       ? (product.category === DECORATIVE ? product.name.split(' trang trí')[0] : 'Đèn tường ngoài trời')
       : (product.evidence.sheet[0] + product.evidence.sheet.slice(1).toLowerCase()).replace(/^Led /, 'LED ').replace('luxury', 'Luxury');
     const typeOf = product => normalize(typeName(product)).replace(/\s+/g, '-');
@@ -391,17 +402,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     function fillTypes(group) {
       if (typeButtons.dataset.group === group) return;
       typeButtons.dataset.group = group;
-      const items = [GARDEN, DECORATIVE].includes(group) ? products.filter(product => inCategory(product, group)) : [];
+      const items = [GARDEN, DECORATIVE, LED_STRIPS].includes(group) ? products.filter(product => inCategory(product, group)) : [];
       let types = new Map();
       for (const product of items) {
         const type = types.get(typeOf(product)) || { name: typeName(product), count: 0, image: imageSource(product.images[0]).src };
-        type.count++;
+        type.count += isColored(product) ? product.variants.length : 1;
         types.set(typeOf(product), type);
       }
       if (group === DECORATIVE) types = new Map([...types].sort((a, b) => b[1].count - a[1].count));
       $('type').length = 1;
       for (const [value, { name }] of types) $('type').add(new Option(name, value));
-      typeButtons.innerHTML = [['', { name: 'Tất cả', count: items.length }], ...types]
+      typeButtons.innerHTML = [['', { name: 'Tất cả', count: [...types.values()].reduce((sum, type) => sum + type.count, 0) }], ...types]
         .map(([value, { name, count, image }]) => '<button type="button" data-type="' + escape(value) + '">'
           + '<span class="type-photo">' + (image ? '<img src="' + escape(image) + '" alt="" width="64" height="48" loading="lazy" decoding="async">' : '') + '</span>'
           + '<b>' + escape(name) + '</b><small>' + count + ' mẫu</small></button>').join('');
@@ -451,7 +462,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       const hasOutdoor = requestedSlugs.some(slug => outdoorAliases.includes(slug));
       const resolved = verifiedPillar ? ['den-cot-nha'] : [...new Set(requestedSlugs.flatMap(slug => outdoorAliases.includes(slug) ? outdoorAliases :
         slug === LED_SUPPLIES || slug === PLASTER || slug === CORNER ? [slug] : categoryRedirects[slug] || [slug]))];
-      const group = !verifiedPillar && hasOutdoor && resolved.every(slug => outdoorAliases.includes(slug)) ? GARDEN : resolved.join(',');
+      // LED categories are types inside the LED strip group, so single-category links open that type.
+      const isLed = resolved.length && resolved.every(slug => LED_STRIPS.split(',').includes(slug));
+      if (isLed && resolved.length === 1 && !params.get('type')) params.set('type', resolved[0]);
+      const group = isLed ? LED_STRIPS : !verifiedPillar && hasOutdoor && resolved.every(slug => outdoorAliases.includes(slug)) ? GARDEN : resolved.join(',');
       if (group !== requested) {
         params.set('category', group);
         history.replaceState(null, '', url);
@@ -545,6 +559,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         if (query && !codeQuery) {
           matching.sort((a, b) => (Number(a.power_w) || 0) - (Number(b.power_w) || 0));
           for (const variant of matching) matches.push({ product, selected: variant, score });
+        } else if (!codeQuery && isColored(product)) {
+          for (const variant of matching) matches.push({ product, selected: variant, score });
         } else if (selected) matches.push({ product, selected, score });
       }
       if (query && !codeQuery) matches.sort((a, b) => b.score - a.score);
@@ -571,7 +587,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         const heading = label && label !== previousLabel && label !== currentGroup ? '<h2 class="catalogue-group-heading">'
           + escape(label) + '</h2>' : '';
         previousLabel = label;
-        return heading + card(product, selected, hasFilters || !!query || !!group && !inCategory(product, group));
+        return heading + card(product, selected, hasFilters || !!query || isColored(product) || !!group && !inCategory(product, group));
       }).join('');
       // Request visible first-row photos promptly; keep off-screen cards lazy.
       for (const image of $('product-grid').querySelectorAll('img')) {
@@ -722,6 +738,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     const versionSummary = v => [powerKey(v), productCode(product, v)].filter(known).join(' · ');
     const allVersions = variants(product);
     const summaries = allVersions.map(versionSummary);
+    const colored = isColored(product);
     const versionLabel = (v, i) => {
       if (known(v.display_label)) return v.display_label;
       const printedTitle = variantMedia(product, v)?.printedTitle;
@@ -749,7 +766,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       }
       return labels.map((label, i) => label || 'Phiên bản ' + (i + 1));
     };
-    const options = allVersions.length > 1 && !priced ? allVersions.map((v, i) =>
+    const options = allVersions.length > 1 && !priced && !colored ? allVersions.map((v, i) =>
       '<option value="' + escape(v.id) + '">' + escape(versionLabel(v, i)) + '</option>').join('') : '';
     content.innerHTML = '<div class="product-detail-grid">'
       + '<header class="detail-heading"><p class="eyebrow" id="detail-group">' + escape(groupLabel(product)) + '</p><h1 id="detail-name">'
@@ -757,7 +774,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       + (priced ? '</div><p class="detail-price" aria-live="polite"><strong id="detail-price"></strong> <small id="price-note">Chưa gồm VAT</small></p>'
         + '<div id="version-options"></div><div class="buy-row"><label for="quantity">Số lượng</label>'
         + '<input id="quantity" type="number" inputmode="numeric" min="1" step="1" value="1">'
-        : '<p class="card-price" id="detail-price"></p>')
+        : '<p class="card-price" id="detail-price"></p>' + (colored ? '</div><div id="version-options"></div><div class="buy-row">' : ''))
       + '<button class="button" type="button" id="request-quote"></button></div>'
       + (priced ? '<p class="buy-status" id="buy-status" role="status"></p>' : '')
       + (options ? '<label class="variant-select" for="variant">'
@@ -945,6 +962,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     }
 
     function renderOptions() {
+      if (colored) {
+        $('version-options').innerHTML = '<div class="option-row" role="group" aria-label="Màu ánh sáng"><p>Màu ánh sáng</p>'
+          + allVersions.map(v => '<button type="button" data-version="' + escape(v.id) + '" aria-pressed="' + (v === selected) + '">'
+            + colorDot(v)
+            + escape(versionLabel(v)) + '</button>').join('') + '</div>';
+        return;
+      }
       const row = (title, items) => items.length < 2 ? '' : '<div class="option-row" role="group" aria-label="' + title + '"><p>' + title + '</p>'
         + items.map(([version, label, active]) => '<button type="button" data-version="' + escape(version.id) + '" aria-pressed="' + active + '">'
           + escape(label) + '</button>').join('') + '</div>';
@@ -971,8 +995,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       if (priced) {
         $('price-note').hidden = !selected.price;
         $('buy-status').textContent = '';
-        renderOptions();
       }
+      if (priced || colored) renderOptions();
       $('request-quote').textContent = selected.price ? 'Đặt mua qua Zalo ' : known(code) ? 'Hỏi giá qua Zalo ' : 'Hỏi mẫu qua Zalo ';
       $('request-quote').insertAdjacentHTML('beforeend', arrowIcon);
       $('quote-title').textContent = selected.price ? 'Đặt mua sản phẩm' : known(code) ? 'Nhận báo giá sản phẩm' : 'Hỏi mẫu sản phẩm';
@@ -999,7 +1023,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         selectVersion(product.variants.find(v => v.id === $('variant').value));
       };
     }
-    if (priced) $('version-options').onclick = event => {
+    if (priced || colored) $('version-options').onclick = event => {
       const id = event.target.closest('button')?.dataset.version;
       if (!id) return;
       const title = event.target.closest('.option-row').getAttribute('aria-label');

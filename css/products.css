@@ -193,6 +193,9 @@
 .option-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .option-row p { flex-basis: 100%; margin: 0; font-weight: 700; }
 .option-row button { min-height: 44px; min-width: 60px; padding: 8px 14px; border: 1px solid #cfc3a8; background: #fff; color: var(--ink); font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
+.color-dot { display: inline-block; width: 16px; height: 16px; margin-right: 8px; border: 1px solid #b9ad92; border-radius: 50%; vertical-align: -2px; }
+.card-colors { display: flex; flex-wrap: wrap; align-items: center; font-size: 14px; gap: 5px; margin: 0 0 10px; }
+.card-colors .color-dot { margin: 0; }
 .option-row button:hover { border-color: var(--ink); }
 .option-row button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .option-row button:focus-visible, .buy-row input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
