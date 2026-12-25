@@ -210,9 +210,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
   }
 
   function detailUrl(product, selected) {
-    const url = inCategory(product, [PLASTER, LED_SUPPLIES, 'den-san-vuon'].join(','), selected || product)
-      ? new URL('san-pham/chi-tiet.html?id=' + encodeURIComponent(product.id), base)
-      : new URL('san-pham/' + encodeURIComponent(product.id) + '.html', base);
+    const url = new URL('san-pham/' + encodeURIComponent(product.id) + '.html', base);
     if (selected && product.variants) url.searchParams.set('variant', selected.id);
     return url.href;
   }
@@ -780,6 +778,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       + (options ? '<label class="variant-select" for="variant">'
         + (isAluminum(product) ? 'Chọn phiên bản' : 'Chọn công suất / phiên bản')
         + '<select id="variant">' + options + '</select></label>' : '')
+      + '<button class="share-button" type="button" data-share><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg>Chia sẻ sản phẩm</button>'
       + '</header><section class="product-gallery" aria-label="Album sản phẩm"><h2 class="eyebrow">Ảnh và bản vẽ</h2><div id="gallery"></div></section>'
       + '<div class="detail-info"><div id="technical-summary"></div></div></div>'
       + '<section class="detail-section" id="printed-specs"><h2>Thông số từ catalogue</h2><ul class="source-lines" id="source-lines"></ul></section>'
@@ -953,11 +952,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       showImage(0);
     }
 
+    // Shared links need the static page of this product or colour: chat apps read its photo and name.
+    function syncUrl(withVariant) {
+      const url = new URL(detailUrl(product, withVariant && !colored ? selected : null));
+      if (colored) url.pathname = url.pathname.replace(/[^/]*$/, selected.id + '.html');
+      history.replaceState(null, '', url);
+    }
+
     function selectVersion(version) {
       selected = version;
-      const url = new URL(location.href);
-      url.searchParams.set('variant', selected.id);
-      history.replaceState(null, '', url);
+      syncUrl(true);
       renderSelected();
     }
 
@@ -1060,6 +1064,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         $('copy-status').textContent = 'Chọn và sao chép nội dung bằng thao tác trên thiết bị của bạn.';
       }
     };
+    if (params.size || !document.body.dataset.productId) syncUrl(params.has('variant') || selected !== allVersions[0]);
     renderSelected();
   }
 

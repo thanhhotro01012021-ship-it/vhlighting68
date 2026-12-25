@@ -81,7 +81,7 @@
     z-index: 8;
     inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, auto);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background: #1a1b18;
     border-block-start: 1px solid #575248;
@@ -115,3 +115,15 @@
     .site-contact-mobile, .site-contact-mobile.is-hidden { transition: none; }
   }
 }
+
+/* Share button in both contact bars, the footer, and the copy confirmation. */
+.site-contact button, .site-contact-mobile button { border: 0; background: none; color: inherit; font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; }
+.site-contact button { min-height: 44px; padding-inline: 12px; border-block-start: 1px solid #575248; }
+.site-contact button svg { display: none; }
+.site-contact button:is(:hover, :focus-visible) { background: #393127; }
+.site-contact-mobile button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0; border-inline-start: 1px solid #575248; line-height: 1.2; }
+.site-contact-mobile button:focus-visible { outline: 2px solid #dfbd87; outline-offset: -4px; }
+@media (max-width: 360px) { .site-contact-mobile svg { display: none; } }
+.foot-share { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.share-toast { position: fixed; z-index: 30; inset: auto 16px 74px; width: fit-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 12px 18px; background: #1a1b18; color: #f8f5ed; font-size: 1rem; box-shadow: 0 6px 18px #100f0d55; }
+.share-toast:empty { display: none; }

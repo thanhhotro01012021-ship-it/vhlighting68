@@ -43,7 +43,39 @@ for (const [label, selector, path] of links) {
   bar.append(link);
 }
 
-if (bar.childElementCount === links.length) {
+// Phones open the system share sheet (Zalo, Messenger, TikTok...); computers copy the link.
+const toast = document.createElement('p');
+toast.className = 'share-toast';
+toast.setAttribute('role', 'status');
+document.body.append(toast);
+let toastTimer;
+async function share(target) {
+  const url = new URL(target || location.href);
+  url.hash = '';
+  for (const key of [...url.searchParams.keys()]) if (/^(?:utm_|fbclid|gclid|zarsrc|ttclid)/.test(key)) url.searchParams.delete(key);
+  const link = url.href.replace(/index\.html$/, '').replace(/\.html(?=\?|$)/, '');
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { return await navigator.share({ url: link }); } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try { await navigator.clipboard.writeText(link); } catch { prompt('Sao chép link này để gửi:', link); return; }
+  toast.textContent = 'Đã sao chép link. Dán vào Zalo hoặc Facebook để gửi.';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-share]');
+  if (button) share(button.dataset.share);
+});
+const shareLink = document.createElement('button');
+shareLink.type = 'button';
+shareLink.dataset.share = '';
+shareLink.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg>Chia sẻ';
+original.append(shareLink.cloneNode(true));
+bar.append(shareLink);
+
+if (bar.childElementCount === links.length + 1) {
   let previousY = 0;
   const scrollThreshold = 8;
 
