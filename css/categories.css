@@ -15,7 +15,7 @@
 .category-quote button { justify-self: start; font: inherit; cursor: pointer; }
 .category-quote #quote-status { margin: 0; }
 
-.decorative-filters{display:flex;gap:10px;overflow-x:auto;max-width:100%;padding-bottom:8px}.decorative-filters .button{flex:none;white-space:nowrap;cursor:pointer;font:inherit}.decorative-filters .button.outline[aria-pressed="true"],.decorative-filters .button.outline[aria-pressed="true"]:hover{background:var(--gold);color:#fff!important}.decorative-filters[hidden]{display:none}@media(min-width:701px){.category-page .decorative-filters{flex-wrap:wrap}}.decorative-group{margin-top:32px}.decorative-group[hidden]{display:none}
+.decorative-group{margin-top:32px}.decorative-group[hidden]{display:none}
 .category-page .product-image-swap{position:relative}
 .category-page .product-image-swap .application-image{position:absolute;inset:0;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){

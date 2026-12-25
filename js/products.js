@@ -70,6 +70,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       ? voltage.split('/').map(part => parseInt(part, 10) + ' V') : [voltage];
   };
   const colorChoices = p => known(p.light_color) ? p.light_color.split('/').map(color => color.trim()) : [];
+  const DECORATIVE = 'den-trang-tri';
   const GARDEN = 'den-san-vuon,den-ngoai-that,den-cot-nha,den-pha-hat';
   let products = [], categories = [], categoryRedirects = {};
   let bestSellers = [], responsiveMedia = {}, gardenImages = {};
@@ -163,6 +164,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
   const inCategory = (product, slugs, variant = product) => {
     const category = variant.category || product.category;
     const subcategory = variant.subcategory || (category === product.category ? product.subcategory : '');
+    // Wall lamps come from the garden workbook but are sold under decorative lighting.
+    if (category === 'den-san-vuon' && subcategory === DECORATIVE) return ['den-cot-nha', DECORATIVE].some(slug => slugs.split(',').includes(slug) && slugs !== GARDEN);
     if (slugs === GARDEN) return GARDEN.split(',').includes(category) || GARDEN.split(',').includes(subcategory);
     return slugs.split(',').some(slug => category === slug || subcategory === slug
       || (slug === 'den-cot-nha' && category === 'den-san-vuon' && (variant.evidence || product.evidence)?.sheet === 'TRỤ TƯỜNG')
@@ -369,7 +372,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
     function refreshOptions(group) {
       const groupVariants = products.flatMap(product => variants(product)
         .filter(variant => (!group || inCategory(product, group, variant))
-          && (!$('type').value || typeOf(variant) === $('type').value)));
+          && (!$('type').value || typeOf(product) === $('type').value)));
       const choices = { power: groupVariants.map(powerKey), voltage: groupVariants.flatMap(voltageChoices), color: groupVariants.flatMap(colorChoices) };
       for (const key of ['power', 'voltage', 'color']) {
         const previous = $(key).value;
@@ -379,21 +382,31 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
         $(key).value = sorted.includes(previous) ? previous : '';
       }
     }
-    // Garden lamp types are the sheets of the owner's price workbook.
-    const typeOf = item => normalize(item.evidence?.sheet || '').replace(/\s+/g, '-');
-    const typeName = sheet => (sheet[0] + sheet.slice(1).toLowerCase()).replace(/^Led /, 'LED ').replace('luxury', 'Luxury');
-    const gardenTypes = new Map();
-    for (const product of products) if (product.category === 'den-san-vuon') {
-      const type = gardenTypes.get(typeOf(product)) || { name: typeName(product.evidence.sheet), count: 0, image: asset(responsiveMedia[product.images[0]]?.src || product.images[0]) };
-      type.count++;
-      gardenTypes.set(typeOf(product), type);
-    }
-    for (const [value, { name }] of gardenTypes) $('type').add(new Option(name, value));
+    // Garden lamp types are the sheets of the owner's price workbook; decorative types are the start of the product name.
+    const typeName = product => inCategory(product, DECORATIVE)
+      ? (product.category === DECORATIVE ? product.name.split(' trang trí')[0] : 'Đèn tường ngoài trời')
+      : (product.evidence.sheet[0] + product.evidence.sheet.slice(1).toLowerCase()).replace(/^Led /, 'LED ').replace('luxury', 'Luxury');
+    const typeOf = product => normalize(typeName(product)).replace(/\s+/g, '-');
     const typeButtons = $('garden-types');
-    typeButtons.innerHTML = [['', { name: 'Tất cả', count: [...gardenTypes.values()].reduce((sum, type) => sum + type.count, 0) }], ...gardenTypes]
-      .map(([value, { name, count, image }]) => '<button type="button" data-type="' + escape(value) + '">'
-        + '<span class="type-photo">' + (image ? '<img src="' + escape(image) + '" alt="" width="64" height="48" loading="lazy" decoding="async">' : '') + '</span>'
-        + '<b>' + escape(name) + '</b><small>' + count + ' mẫu</small></button>').join('');
+    function fillTypes(group) {
+      if (typeButtons.dataset.group === group) return;
+      typeButtons.dataset.group = group;
+      const items = [GARDEN, DECORATIVE].includes(group) ? products.filter(product => inCategory(product, group)) : [];
+      let types = new Map();
+      for (const product of items) {
+        const type = types.get(typeOf(product)) || { name: typeName(product), count: 0, image: imageSource(product.images[0]).src };
+        type.count++;
+        types.set(typeOf(product), type);
+      }
+      if (group === DECORATIVE) types = new Map([...types].sort((a, b) => b[1].count - a[1].count));
+      $('type').length = 1;
+      for (const [value, { name }] of types) $('type').add(new Option(name, value));
+      typeButtons.innerHTML = [['', { name: 'Tất cả', count: items.length }], ...types]
+        .map(([value, { name, count, image }]) => '<button type="button" data-type="' + escape(value) + '">'
+          + '<span class="type-photo">' + (image ? '<img src="' + escape(image) + '" alt="" width="64" height="48" loading="lazy" decoding="async">' : '') + '</span>'
+          + '<b>' + escape(name) + '</b><small>' + count + ' mẫu</small></button>').join('');
+      typeButtons.hidden = $('type').hidden = $('type').labels[0].hidden = !items.length;
+    }
     typeButtons.onclick = event => {
       const button = event.target.closest('button');
       if (!button) return;
@@ -401,20 +414,35 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       change(true);
     };
     function syncTypes(group) {
-      const garden = group === GARDEN;
-      if (!garden) $('type').value = '';
-      typeButtons.hidden = $('type').hidden = $('type').labels[0].hidden = !garden;
+      fillTypes(group);
       for (const button of typeButtons.children) {
         const active = button.dataset.type === $('type').value;
         button.setAttribute('aria-pressed', active);
-        if (active && garden) typeButtons.scrollLeft = button.offsetLeft - typeButtons.offsetLeft - 20;
+        if (active) typeButtons.scrollLeft = button.offsetLeft - typeButtons.offsetLeft - 20;
       }
     }
     refreshOptions('');
 
+    // Chat apps read only static HTML, so groups and lamp types have their own page (xem-*.html) to share.
+    const shareDirectory = () => location.pathname.replace(/[^/]*$/, '');
+    const shareNames = new Map([[LED_STRIPS, 'day-led'], [GARDEN, 'den-san-vuon']]);
+    function shareSlug(group) {
+      if (!group || !products.some(product => variants(product).some(variant => inCategory(product, group, variant)))) return '';
+      return shareNames.get(group) || (group.includes(',') ? '' : group);
+    }
+    function sharedFilters() {
+      const slug = /\/xem-([a-z\d-]+?)(?:\.html)?$/.exec(location.pathname)?.[1];
+      if (!slug) return {};
+      const union = [...shareNames].find(([, name]) => name === slug)?.[0];
+      if (union || categoryNames.has(slug)) return { category: union || slug };
+      const category = [GARDEN, DECORATIVE].find(group => products.some(product => inCategory(product, group) && typeOf(product) === slug));
+      return category ? { category, type: slug } : {};
+    }
+
     function readUrl({ keepSearch = false } = {}) {
       const url = new URL(location.href);
       const params = url.searchParams;
+      for (const [key, value] of Object.entries(sharedFilters())) if (!params.has(key)) params.set(key, value);
       const requested = params.get('category') || '';
       const verifiedPillar = requested === 'den-cot-nha';
       // Nguồn LED 12/24V has its own category. The v1 alias pointed to 48V track supplies.
@@ -437,6 +465,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       const query = params.get('q') || '';
       if (!keepSearch) search.value = query;
       categorySelect.value = group;
+      fillTypes(group);
       refreshOptions(categorySelect.value);
       for (const key of controls) {
         let value = key === 'category' ? group : params.get(key) || '';
@@ -457,6 +486,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       for (const [key, value] of [['q', search.value.trim()], ...controls.map(k => [k, $(k).value])]) {
         if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
       }
+      const shared = $('type').value || shareSlug(categorySelect.value);
+      url.pathname = shareDirectory() + (shared ? 'xem-' + shared + '.html' : '');
+      if (shared) for (const key of ['category', 'type']) url.searchParams.delete(key);
       if (url.href !== location.href) history[commit ? 'pushState' : 'replaceState'](null, '', url);
     }
 
@@ -493,7 +525,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
           || (known(code) && exactCode && compact(code).includes(exactCode));
       };
       const matchesVariant = (product, variant) => (!group || inCategory(product, group, variant))
-        && (!$('type').value || typeOf(variant) === $('type').value)
+        && (!$('type').value || typeOf(product) === $('type').value)
         && (!namedFamilies.length || namedFamilies.includes(product))
         && (!namedGroup || inCategory(product, namedGroup, variant))
         && (!sourceOnly || isSupply(product, variant))
@@ -519,9 +551,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ProductSea
       const matchedFamilies = [...new Set(matches.map(item => item.product))];
       families.hidden = !query || !!codeQuery || !matchedFamilies.length;
       families.innerHTML = families.hidden ? '' : '<h2>Dòng sản phẩm</h2>' + matchedFamilies.slice(0, PAGE_SIZE).map(product => {
-        const url = new URL(location.href);
+        const url = new URL(shareDirectory(), location.href);
         url.searchParams.set('q', product.name);
-        for (const key of controls) url.searchParams.delete(key);
         const count = matches.filter(item => item.product === product).length;
         return '<div class="search-family"><div><h3>' + escape(product.name) + '</h3><p>'
           + count + ' lựa chọn phù hợp / ' + variants(product).length + ' lựa chọn trong dòng</p></div>'
